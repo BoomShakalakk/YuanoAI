@@ -1,21 +1,19 @@
 {
-  "version": "1.185",
+  "version": "1.186",
   "size": 256987,
-  "pubDate": "2026-12-02",
-  "notes": "修复版本箭头指向旧版与横幅箭头粘连；更新改为退出 PS 后落盘",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.185.zip",
+  "sha256": "5052be56c4f54eece4cbdab48ead3d2f57ed4c35759c50e9f60305eda333c13e",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.186.zip",
+  "urls": [
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.186.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.186.zip"
+  ],
+  "notes": "袁宇宙AI 1.186",
+  "minVersion": "1.176",
   "engines": {
-    "codex": "0.172.0",
+    "codex": "0.173.0",
     "dreamina": {
       "version": "1.5.1",
       "base": "https://jimeng.jianying.com/canvas-cli/install/1_0_0_80"
     }
-  },
-  "sha256": "68321b37942d5e7504f499664feff29b7745ef572dc77142d6187165b3cc72ef",
-  "minVersion": "1.176",
-  "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.185.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.185.zip",
-    "https://github.com/BoomShakalakk/yuanyuzhou-ai-release/releases/download/v1.185/yuanyuzhou-ai-1.185.zip"
-  ]
+  }
 }
