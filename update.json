@@ -1,9 +1,9 @@
 {
-  "version": "1.182",
-  "size": 255769,
+  "version": "1.183",
+  "size": 255887,
   "pubDate": "2026-12-02",
-  "notes": "更新检查改为 6 小时并带备用源，在线更新更可靠；新增引擎状态灯与更新进度提示",
-  "url": "https://github.com/BoomShakalakk/yuanyuzhou-ai-release/releases/download/v1.182/yuanyuzhou-ai-1.182.zip",
+  "notes": "修复点「更新」无反应（更新脚本路径错误）；更新横幅箭头与文字间距加大；检查缓存 6 小时并带备用源",
+  "url": "https://github.com/BoomShakalakk/yuanyuzhou-ai-release/releases/download/v1.183/yuanyuzhou-ai-1.183.zip",
   "engines": {
     "codex": "0.172.0",
     "dreamina": {
@@ -11,6 +11,6 @@
       "base": "https://jimeng.jianying.com/canvas-cli/install/1_0_0_80"
     }
   },
-  "sha256": "60c446eee75d76a56b88262cabe958f6c47e50cb24b668fe75ec154fea9a0c3b",
+  "sha256": "f490ba049201b3fc27064081d6177e231623a5b8e08b0cdda4b261c63708135c",
   "minVersion": "1.176"
 }
