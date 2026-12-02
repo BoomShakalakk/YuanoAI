@@ -1,13 +1,13 @@
 {
-  "version": "1.204",
-  "size": 272496,
-  "sha256": "1b2b72c80bb535144e29e116405a8628a20c1efdd829120c7b52aaae1fc57f10",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.204.zip",
+  "version": "1.205",
+  "size": 276207,
+  "sha256": "e52e8d0fbbf8bf2448a093314037449a505af4b7d8a915db0630b7d13587468f",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.205.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.204.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.204.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.205.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.205.zip"
   ],
-  "notes": "袁宇宙AI 1.204",
+  "notes": "袁宇宙AI 1.205",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.173.0",
