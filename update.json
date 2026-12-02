@@ -1,0 +1,9 @@
+{
+  "minVersion": "1.175",
+  "version": "1.175",
+  "url": "https://github.com/BoomShakalakk/yuanyuzhou-ai-release/releases/download/v1.175/yuanyuzhou-ai-1.175.zip",
+  "sha256": "172e389102087bef456a4b057969a0c762801246020ebe06b746881251590a40",
+  "size": 243045,
+  "notes": "取消/结束任务按钮与主按钮等高 40px、整宽、无描边，悬停只提亮文字；取消任务恢复点一下直接执行",
+  "pubDate": "2026-12-02"
+}
