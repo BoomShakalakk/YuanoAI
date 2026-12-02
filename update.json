@@ -1,9 +1,9 @@
 {
-  "version": "1.183",
-  "size": 255887,
+  "version": "1.184",
+  "size": 256595,
   "pubDate": "2026-12-02",
-  "notes": "修复点「更新」无反应（更新脚本路径错误）；更新横幅箭头与文字间距加大；检查缓存 6 小时并带备用源",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.183.zip",
+  "notes": "更新流程改为退出 PS 后再落盘，超时不动文件；修复点更新无反应；下载走仓库直链",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.184.zip",
   "engines": {
     "codex": "0.172.0",
     "dreamina": {
@@ -11,11 +11,11 @@
       "base": "https://jimeng.jianying.com/canvas-cli/install/1_0_0_80"
     }
   },
-  "sha256": "f490ba049201b3fc27064081d6177e231623a5b8e08b0cdda4b261c63708135c",
+  "sha256": "2985d3fe58456f6579774be5a28a956dc0b99b5db0beb60cfa7a52a4ab8fe98b",
   "minVersion": "1.176",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.183.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.183.zip",
-    "https://github.com/BoomShakalakk/yuanyuzhou-ai-release/releases/download/v1.183/yuanyuzhou-ai-1.183.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.184.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.184.zip",
+    "https://github.com/BoomShakalakk/yuanyuzhou-ai-release/releases/download/v1.184/yuanyuzhou-ai-1.184.zip"
   ]
 }
