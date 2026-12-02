@@ -3,7 +3,7 @@
   "size": 255887,
   "pubDate": "2026-12-02",
   "notes": "修复点「更新」无反应（更新脚本路径错误）；更新横幅箭头与文字间距加大；检查缓存 6 小时并带备用源",
-  "url": "https://github.com/BoomShakalakk/yuanyuzhou-ai-release/releases/download/v1.183/yuanyuzhou-ai-1.183.zip",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.183.zip",
   "engines": {
     "codex": "0.172.0",
     "dreamina": {
@@ -12,5 +12,10 @@
     }
   },
   "sha256": "f490ba049201b3fc27064081d6177e231623a5b8e08b0cdda4b261c63708135c",
-  "minVersion": "1.176"
+  "minVersion": "1.176",
+  "urls": [
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.183.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.183.zip",
+    "https://github.com/BoomShakalakk/yuanyuzhou-ai-release/releases/download/v1.183/yuanyuzhou-ai-1.183.zip"
+  ]
 }
