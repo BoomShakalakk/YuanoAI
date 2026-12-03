@@ -1,16 +1,13 @@
 {
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.234.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.234.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.237.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.237.zip"
   ],
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.234.zip",
-  "version": "1.234",
-  "notes": "袁宇宙AI 1.234 · 支持 8/16 位 CMYK 文档改图 · 置入原图/打开为新文档收成一套 · 修任务结束后提示词框打不进字",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.237.zip",
+  "version": "1.237",
+  "notes": "袁宇宙AI 1.237 · 结果区两并排 + 结束任务整宽（同取消任务样式，竖向间距 8）· 8/16 位 CMYK 可改图 · 修结果就绪时提示词框打不进字",
   "minVersion": "1.176",
-  "sha256": "b2e4275d0a659cf23a335fd9ca4785062a20f3fd1d6733912cf8496eaf883d8c",
-  "engines": {
-    "dreamina": "",
-    "codex": "0.173.0"
-  },
-  "size": 317729
+  "sha256": "a6037eb68544c3a4ca83dc3e6ae333c0dc988f3e54ce7cca0cb521b43b4bda81",
+  "engines": { "codex": "0.173.0", "dreamina": "" },
+  "size": 317976
 }
