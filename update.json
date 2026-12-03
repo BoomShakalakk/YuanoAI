@@ -1,16 +1,16 @@
 {
-  "version": "1.220",
-  "size": 313955,
-  "sha256": "da6e7800943ec71708a66cdb64f8479a7c16526c9f890b830346d70e26b24ab2",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.220.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.220.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.220.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.234.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.234.zip"
   ],
-  "notes": "袁宇宙AI 1.220 · 模型账号会员档改标签样式 · 拖错文件提示 8 秒自动收起",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.234.zip",
+  "version": "1.234",
+  "notes": "袁宇宙AI 1.234 · 支持 8/16 位 CMYK 文档改图 · 置入原图/打开为新文档收成一套 · 修任务结束后提示词框打不进字",
   "minVersion": "1.176",
+  "sha256": "b2e4275d0a659cf23a335fd9ca4785062a20f3fd1d6733912cf8496eaf883d8c",
   "engines": {
-    "codex": "0.173.0",
-    "dreamina": ""
-  }
+    "dreamina": "",
+    "codex": "0.173.0"
+  },
+  "size": 317729
 }
