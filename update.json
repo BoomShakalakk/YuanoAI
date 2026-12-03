@@ -1,13 +1,16 @@
 {
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.237.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.237.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.238.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.238.zip"
   ],
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.237.zip",
-  "version": "1.237",
-  "notes": "袁宇宙AI 1.237 · 结果区两并排 + 结束任务整宽（同取消任务样式，竖向间距 8）· 8/16 位 CMYK 可改图 · 修结果就绪时提示词框打不进字",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.238.zip",
+  "version": "1.238",
+  "notes": "袁宇宙AI 1.238 · 修复页「导入网页结果」与改图页动作区统一（40 高淡蓝底主行动，间距 8）· 结果就绪后两颗并排 + 结束任务整宽 · 8/16 位 CMYK 可改图",
   "minVersion": "1.176",
-  "sha256": "a6037eb68544c3a4ca83dc3e6ae333c0dc988f3e54ce7cca0cb521b43b4bda81",
-  "engines": { "codex": "0.173.0", "dreamina": "" },
-  "size": 317976
+  "sha256": "0e50679291da17cd3c4e5f2ae664bd7861fd5bd4a4c73279d0a86af02361817f",
+  "engines": {
+    "codex": "0.173.0",
+    "dreamina": ""
+  },
+  "size": 318283
 }
