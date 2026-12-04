@@ -10,7 +10,11 @@
   "notes": "袁宇宙AI 1.264 · 智能改图卡片化 · 提示词框原生输入 · 组件随版本升级",
   "minVersion": "1.176",
   "engines": {
-    "codex": "0.173.0",
-    "dreamina": ""
+    "codex": "0.174.0",
+    "dreamina": {
+      "version": "1.5.1",
+      "base": "https://jimeng.jianying.com/canvas-cli/install/1_0_0_80",
+      "sha256": "ff36d80529482964c254a681f3dd0a5bc9adc1a85cfa4da9e96da67465a155df"
+    }
   }
 }
