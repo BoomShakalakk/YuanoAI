@@ -1,13 +1,13 @@
 {
-  "version": "1.264",
-  "size": 341074,
-  "sha256": "abab103dfa599276bea2d00e4619a2404fcadfe88c5fa55f9a178a8aca9dc3d3",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.264.zip",
+  "version": "1.297",
+  "size": 393082,
+  "sha256": "a81faa3782f5399e851e8b6b41effa2047004abd0e03642995ae2a7f7604df0b",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.297.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.264.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.264.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.297.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.297.zip"
   ],
-  "notes": "袁宇宙AI 1.264 · 智能改图卡片化 · 提示词框原生输入 · 组件随版本升级",
+  "notes": "袁宇宙AI 1.297 · 图标库收藏修复 · 六列自适应 · 页签对齐与字距",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.174.0",
