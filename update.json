@@ -1,13 +1,13 @@
 {
-  "version": "1.326",
-  "size": 3250366,
-  "sha256": "f74d8c4bd77a8abda21694113c3effe3f2a7157658361d2c3a54255a97b1a9bc",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.326.zip",
+  "version": "1.327",
+  "size": 3250592,
+  "sha256": "095e153effcde0f5c7d2ea287c420fbffc776065ac7ac934efa92681846397d6",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.327.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.326.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.326.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.327.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.327.zip"
   ],
-  "notes": "袁宇宙AI 1.326 · 安装器独立保活 · 失败态一键修复/重新安装 · 暂存残留自检清理",
+  "notes": "袁宇宙AI 1.327 · 修复面板目录比对中断(EISDIR)导致登记失败 · 失败态一键修复/重新安装",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.174.0",
