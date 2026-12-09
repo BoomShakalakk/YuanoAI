@@ -1,13 +1,13 @@
 {
-  "version": "1.338",
-  "size": 3256028,
-  "sha256": "3bf903c7aa60c303578c01a84ddd553c65f70bf16324cececebfaa744d7b499e",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.338.zip",
+  "version": "1.340",
+  "size": 3257405,
+  "sha256": "2e126fbbe0cc59fe85d7ad1e82e4d2efb61a6f891611f5d7e3ba416292774e21",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.340.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.338.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.338.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.340.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.340.zip"
   ],
-  "notes": "袁宇宙AI 1.338 · 修掉升级最后一步「没弹 UAC 就直接失败、助手还被停掉」：提权分支用错同步文件接口，一进去就抛错；日志改写到文档目录，失败也能查 · 写权限检查提前到开始升级时（这时 PS 还开着，正好点一下 UAC 确认）",
+  "notes": "袁宇宙AI 1.340 · 智能改图里的「数量」行这次彻底移除：不留空胶囊，卡片回到两行高度 · 升级加了兜底：万一安装目录写不进去、提权又被拒，自动装到用户目录并把登录自启项指过去，不会再停在「更新没完成」",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.174.0",
@@ -17,5 +17,5 @@
       "sha256": "ff36d80529482964c254a681f3dd0a5bc9adc1a85cfa4da9e96da67465a155df"
     }
   },
-  "pubDate": "2026-12-09 17:43"
+  "pubDate": "2026-12-09 18:10"
 }
