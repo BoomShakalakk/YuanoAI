@@ -2,10 +2,10 @@
   "version": "1.323",
   "size": 3258639,
   "sha256": "124728ef5b7967109b87f40cc0f3bf57cc4e595d8aec5f2df503e187c3b13993",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.323.zip",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.323.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.323.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-1.323.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.323.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.323.zip"
   ],
   "notes": "袁宇宙AI 1.323 · 生成进度提示精简 · 按钮显示「生成中」 · 参考图缩略卡底色加深",
   "minVersion": "1.176",
