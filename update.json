@@ -1,13 +1,13 @@
 {
-  "version": "1.343",
-  "size": 3259256,
-  "sha256": "42d228de2f30164ccc79c0e7fcee2478e2ccac8d0dac9193dcb1f66f5d6312c5",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.343.zip",
+  "version": "1.344",
+  "size": 3259890,
+  "sha256": "fb80bba45736933427e5a641147d2f08395b99f3eba07cda7559ec99a591e214",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.344.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.343.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.343.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.344.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.344.zip"
   ],
-  "notes": "袁宇宙AI 1.343 · 检查更新一次就认真查完：每个清单源给 6 秒，没看到新版时把所有没答上来的源再补一轮（以前只补 api+raw1）· 一个源都没答上来时如实报「检查失败」，不再拿旧缓存报「已是最新」",
+  "notes": "袁宇宙AI 1.344 · 检查更新一次就查到底：api / raw 一报出新版立刻返回（约半秒），没看到新版才等满 6 秒并把缺勤的源再补一轮 · 一个源都没答上来时如实报「检查失败」，不再拿旧缓存冒充「已是最新」",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.174.0",
@@ -17,5 +17,5 @@
       "sha256": "ff36d80529482964c254a681f3dd0a5bc9adc1a85cfa4da9e96da67465a155df"
     }
   },
-  "pubDate": "2026-12-09 18:42"
+  "pubDate": "2026-12-09 18:44"
 }
