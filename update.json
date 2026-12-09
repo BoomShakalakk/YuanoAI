@@ -1,13 +1,13 @@
 {
-  "version": "1.340",
-  "size": 3257405,
-  "sha256": "2e126fbbe0cc59fe85d7ad1e82e4d2efb61a6f891611f5d7e3ba416292774e21",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.340.zip",
+  "version": "1.341",
+  "size": 3257821,
+  "sha256": "51eb97d998df1830ebbe32dbf870e355a08b38f276c9ffe73a693e4ccdf2c5dc",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.341.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.340.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.340.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.341.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.341.zip"
   ],
-  "notes": "袁宇宙AI 1.340 · 智能改图里的「数量」行这次彻底移除：不留空胶囊，卡片回到两行高度 · 升级加了兜底：万一安装目录写不进去、提权又被拒，自动装到用户目录并把登录自启项指过去，不会再停在「更新没完成」",
+  "notes": "袁宇宙AI 1.341 · 修升级后的死按钮：残留任务让「一键修复」迟迟不出现、主按钮一直停在「立即改图」 · 现在助手一离线就换红按钮，没提交成功的旧任务也不再被恢复",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.174.0",
@@ -17,5 +17,5 @@
       "sha256": "ff36d80529482964c254a681f3dd0a5bc9adc1a85cfa4da9e96da67465a155df"
     }
   },
-  "pubDate": "2026-12-09 18:10"
+  "pubDate": "2026-12-09 18:24"
 }
