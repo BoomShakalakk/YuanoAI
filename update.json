@@ -1,13 +1,13 @@
 {
-  "version": "1.341",
-  "size": 3257821,
-  "sha256": "51eb97d998df1830ebbe32dbf870e355a08b38f276c9ffe73a693e4ccdf2c5dc",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.341.zip",
+  "version": "1.342",
+  "size": 3258666,
+  "sha256": "afb11bca762bc1b40e737950628668db13cafea002b1e75e5bd470dbc7c90c41",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.342.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.341.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.341.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.342.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.342.zip"
   ],
-  "notes": "袁宇宙AI 1.341 · 修升级后的死按钮：残留任务让「一键修复」迟迟不出现、主按钮一直停在「立即改图」 · 现在助手一离线就换红按钮，没提交成功的旧任务也不再被恢复",
+  "notes": "袁宇宙AI 1.342 · 升级后助手没留住会自动重拉一次（起来后守 20 秒再看心跳）· 面板打开时发现助手离线会先自己静默拉一次，不用再点「一键修复」· 1.341 修的换位逻辑一并带上",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.174.0",
@@ -17,5 +17,5 @@
       "sha256": "ff36d80529482964c254a681f3dd0a5bc9adc1a85cfa4da9e96da67465a155df"
     }
   },
-  "pubDate": "2026-12-09 18:24"
+  "pubDate": "2026-12-09 18:31"
 }
