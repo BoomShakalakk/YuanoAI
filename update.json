@@ -1,13 +1,13 @@
 {
-  "version": "1.344",
-  "size": 3259890,
-  "sha256": "fb80bba45736933427e5a641147d2f08395b99f3eba07cda7559ec99a591e214",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.344.zip",
+  "version": "1.345",
+  "size": 3260544,
+  "sha256": "21435187ec2e6247feabcb6f3264f4730160053d624b729cc9ad0f6f2b0b467e",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.345.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.344.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.344.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.345.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.345.zip"
   ],
-  "notes": "袁宇宙AI 1.344 · 检查更新一次就查到底：api / raw 一报出新版立刻返回（约半秒），没看到新版才等满 6 秒并把缺勤的源再补一轮 · 一个源都没答上来时如实报「检查失败」，不再拿旧缓存冒充「已是最新」",
+  "notes": "袁宇宙AI 1.345 · 修升级卡在「退出 PS 后重开」：无窗口的 Photoshop 残留进程不再挡升级（以前 tasklist 一直看到它就永远等下去）· 等待期间面板会显示还剩几个 PS 在运行",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.174.0",
@@ -17,5 +17,5 @@
       "sha256": "ff36d80529482964c254a681f3dd0a5bc9adc1a85cfa4da9e96da67465a155df"
     }
   },
-  "pubDate": "2026-12-09 18:44"
+  "pubDate": "2026-12-09 18:53"
 }
