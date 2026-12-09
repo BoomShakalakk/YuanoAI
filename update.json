@@ -1,13 +1,13 @@
 {
-  "version": "1.331",
-  "size": 3253020,
-  "sha256": "0d24fb85dee8444b625a747da7e6527ed4bef6e77d42bf59398b274eb955231b",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.331.zip",
+  "version": "1.333",
+  "size": 3253200,
+  "sha256": "97f5e2d7c68bd9522812ef1d574424b7c5def5fc1329e5610eaa3f91c7149235",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.333.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.331.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.331.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.333.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.333.zip"
   ],
-  "notes": "袁宇宙AI 1.331 · 在线更新修好「装不上」：落盘被拒时自动弹一次 UAC 提权，并永久授权插件目录，之后再也不用点 · 版本行去掉黄点 · 下载进度一直往前爬，文案和百分比居中",
+  "notes": "袁宇宙AI 1.333 · 修好「点立即更新却弹检查失败、点重试也一直失败」：清单源去掉会缓存 12 小时的 jsDelivr、每次请求带独立时间戳，检查更新能立刻看到刚发的版本 · 面板等待放宽到 45 秒、晚到的结果也认 · 点更新后 30 秒没有下载数据才判失败",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.174.0",
@@ -17,5 +17,5 @@
       "sha256": "ff36d80529482964c254a681f3dd0a5bc9adc1a85cfa4da9e96da67465a155df"
     }
   },
-  "pubDate": "2026-12-09 16:57"
+  "pubDate": "2026-12-09 17:07"
 }
