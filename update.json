@@ -1,13 +1,13 @@
 {
-  "version": "1.327",
-  "size": 3250592,
-  "sha256": "095e153effcde0f5c7d2ea287c420fbffc776065ac7ac934efa92681846397d6",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.327.zip",
+  "version": "1.328",
+  "size": 3250283,
+  "sha256": "92fea4dbdf924cd76f0b937afc9863e0d6ad2e403927e36f44b335d677e5e2a9",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.328.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.327.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.327.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.328.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.328.zip"
   ],
-  "notes": "袁宇宙AI 1.327 · 修复面板目录比对中断(EISDIR)导致登记失败 · 失败态一键修复/重新安装",
+  "notes": "袁宇宙AI 1.328 · 在线更新重做：进度只认真实字节、不再假跑到 99% · 15 秒没数据自动换源 · 失败只剩一个「重试」· 即梦 CLI 不再单独升级，跟插件包走",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.174.0",
@@ -16,5 +16,6 @@
       "base": "https://jimeng.jianying.com/canvas-cli/install/1_0_0_80",
       "sha256": "ff36d80529482964c254a681f3dd0a5bc9adc1a85cfa4da9e96da67465a155df"
     }
-  }
+  },
+  "pubDate": "2026-12-09 16:27"
 }
