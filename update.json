@@ -1,13 +1,13 @@
 {
-  "version": "1.336",
-  "size": 3254878,
-  "sha256": "a7a64c3f65987ae9c1f2c8c9a32c1316208d3f74ede5051580bae65a09a0dbd4",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.336.zip",
+  "version": "1.338",
+  "size": 3256028,
+  "sha256": "3bf903c7aa60c303578c01a84ddd553c65f70bf16324cececebfaa744d7b499e",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.338.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.336.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.336.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.338.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.338.zip"
   ],
-  "notes": "袁宇宙AI 1.336 · 检查更新点一下 3 秒出结果：只查插件版本，清单优先走 GitHub API（不吃 CDN 缓存，刚发版也能立刻看到）、慢镜像不再拖时间；CLI 版本改为每 24 小时静默探测，只显示箭头，按钮零变化 · 智能改图的数量选择先隐藏",
+  "notes": "袁宇宙AI 1.338 · 修掉升级最后一步「没弹 UAC 就直接失败、助手还被停掉」：提权分支用错同步文件接口，一进去就抛错；日志改写到文档目录，失败也能查 · 写权限检查提前到开始升级时（这时 PS 还开着，正好点一下 UAC 确认）",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.174.0",
@@ -17,5 +17,5 @@
       "sha256": "ff36d80529482964c254a681f3dd0a5bc9adc1a85cfa4da9e96da67465a155df"
     }
   },
-  "pubDate": "2026-12-09 17:32"
+  "pubDate": "2026-12-09 17:43"
 }
