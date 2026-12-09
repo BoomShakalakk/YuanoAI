@@ -1,13 +1,13 @@
 {
-  "version": "1.342",
-  "size": 3258666,
-  "sha256": "afb11bca762bc1b40e737950628668db13cafea002b1e75e5bd470dbc7c90c41",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.342.zip",
+  "version": "1.343",
+  "size": 3259256,
+  "sha256": "42d228de2f30164ccc79c0e7fcee2478e2ccac8d0dac9193dcb1f66f5d6312c5",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.343.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.342.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.342.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.343.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.343.zip"
   ],
-  "notes": "袁宇宙AI 1.342 · 升级后助手没留住会自动重拉一次（起来后守 20 秒再看心跳）· 面板打开时发现助手离线会先自己静默拉一次，不用再点「一键修复」· 1.341 修的换位逻辑一并带上",
+  "notes": "袁宇宙AI 1.343 · 检查更新一次就认真查完：每个清单源给 6 秒，没看到新版时把所有没答上来的源再补一轮（以前只补 api+raw1）· 一个源都没答上来时如实报「检查失败」，不再拿旧缓存报「已是最新」",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.174.0",
@@ -17,5 +17,5 @@
       "sha256": "ff36d80529482964c254a681f3dd0a5bc9adc1a85cfa4da9e96da67465a155df"
     }
   },
-  "pubDate": "2026-12-09 18:31"
+  "pubDate": "2026-12-09 18:42"
 }
