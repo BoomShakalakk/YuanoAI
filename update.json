@@ -1,13 +1,13 @@
 {
-  "version": "1.329",
-  "size": 3250281,
-  "sha256": "ebc657f69f88937671a3eab3c8ff1fa407bedb8b13db3c66e791c8ee91918044",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.329.zip",
+  "version": "1.331",
+  "size": 3253020,
+  "sha256": "0d24fb85dee8444b625a747da7e6527ed4bef6e77d42bf59398b274eb955231b",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.331.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.329.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.329.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.331.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.331.zip"
   ],
-  "notes": "袁宇宙AI 1.329 · 内容与 1.328 一致，仅升版本号，用于验证「检查更新 → 下载 → 退出 PS → 重开」这条在线更新链路",
+  "notes": "袁宇宙AI 1.331 · 在线更新修好「装不上」：落盘被拒时自动弹一次 UAC 提权，并永久授权插件目录，之后再也不用点 · 版本行去掉黄点 · 下载进度一直往前爬，文案和百分比居中",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.174.0",
@@ -17,5 +17,5 @@
       "sha256": "ff36d80529482964c254a681f3dd0a5bc9adc1a85cfa4da9e96da67465a155df"
     }
   },
-  "pubDate": "2026-12-09 16:30"
+  "pubDate": "2026-12-09 16:57"
 }
