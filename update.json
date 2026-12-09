@@ -1,13 +1,13 @@
 {
-  "version": "1.324",
-  "size": 3258836,
-  "sha256": "c2ad858b3ac85d6c30953b77e36a376aa33b062111a205e6e8c4778e294fea59",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.324.zip",
+  "version": "1.326",
+  "size": 3250366,
+  "sha256": "f74d8c4bd77a8abda21694113c3effe3f2a7157658361d2c3a54255a97b1a9bc",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.326.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.324.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.324.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.326.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.326.zip"
   ],
-  "notes": "袁宇宙AI 1.324 · 图标库内置海尔官方 1120 图标 · Iconify 分类与翻页 · 一键修复",
+  "notes": "袁宇宙AI 1.326 · 安装器独立保活 · 失败态一键修复/重新安装 · 暂存残留自检清理",
   "minVersion": "1.176",
   "engines": {
     "codex": "0.174.0",
