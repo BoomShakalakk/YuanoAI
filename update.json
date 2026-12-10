@@ -1,12 +1,12 @@
 {
-  "version": "1.367",
-  "size": 3264462,
-  "sha256": "7258e58e8a110cf264e6df0a0ec4dc362053a30037e89b7712c50b500be8b337",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.367.zip",
+  "version": "1.368",
+  "size": 3264690,
+  "sha256": "2937f71fe99f1d64765b715690a126e281f7e5e92b5089b93032bae0ae78961d",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.368.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.367.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.367.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.368.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.368.zip"
   ],
-  "notes": "袁宇宙AI 1.367 · 界面统一：次要按钮 34→36 高、圆角 10→8；设置/关于/更多功能/切图/瘦身页留白统一 16（切页不再横移 4px）；修复页档位卡间距 8→10、说明卡下间距 12→10；「图片去背景」整页下线",
-  "pubDate": "2026-12-10 19:04"
+  "notes": "启动修复：version.json 带 BOM 会让后台助手起不来（面板一直停在「正在启动助手…」），现在助手读版本文件先去掉 BOM，文件有问题也不再崩进程；打包脚本出包前自动纠正 version.json 的 BOM。",
+  "pubDate": "2026-12-10 19:16"
 }
