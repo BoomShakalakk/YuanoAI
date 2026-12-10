@@ -1,21 +1,12 @@
 {
-  "version": "1.345",
-  "size": 3260544,
-  "sha256": "21435187ec2e6247feabcb6f3264f4730160053d624b729cc9ad0f6f2b0b467e",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.345.zip",
+  "version": "1.367",
+  "size": 3264462,
+  "sha256": "7258e58e8a110cf264e6df0a0ec4dc362053a30037e89b7712c50b500be8b337",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.367.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.345.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.345.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.367.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.367.zip"
   ],
-  "notes": "袁宇宙AI 1.345 · 修升级卡在「退出 PS 后重开」：无窗口的 Photoshop 残留进程不再挡升级（以前 tasklist 一直看到它就永远等下去）· 等待期间面板会显示还剩几个 PS 在运行",
-  "minVersion": "1.176",
-  "engines": {
-    "codex": "0.174.0",
-    "dreamina": {
-      "version": "1.5.1",
-      "base": "https://jimeng.jianying.com/canvas-cli/install/1_0_0_80",
-      "sha256": "ff36d80529482964c254a681f3dd0a5bc9adc1a85cfa4da9e96da67465a155df"
-    }
-  },
-  "pubDate": "2026-12-09 18:53"
+  "notes": "袁宇宙AI 1.367 · 界面统一：次要按钮 34→36 高、圆角 10→8；设置/关于/更多功能/切图/瘦身页留白统一 16（切页不再横移 4px）；修复页档位卡间距 8→10、说明卡下间距 12→10；「图片去背景」整页下线",
+  "pubDate": "2026-12-10 19:04"
 }
