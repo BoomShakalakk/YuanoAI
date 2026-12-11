@@ -1,12 +1,12 @@
 {
-  "version": "1.368",
-  "size": 3264690,
-  "sha256": "2937f71fe99f1d64765b715690a126e281f7e5e92b5089b93032bae0ae78961d",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.368.zip",
+  "version": "1.390",
+  "size": 3275186,
+  "sha256": "b593fa92db34e7625cf9a8746ef88aded8647ca884ac5a0bf10ca5353bebb054",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.390.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/yuanyuzhou-ai-release/main/dist/yuanyuzhou-ai-1.368.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/yuanyuzhou-ai-release@main/dist/yuanyuzhou-ai-1.368.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.390.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-1.390.zip"
   ],
-  "notes": "启动修复：version.json 带 BOM 会让后台助手起不来（面板一直停在「正在启动助手…」），现在助手读版本文件先去掉 BOM，文件有问题也不再崩进程；打包脚本出包前自动纠正 version.json 的 BOM。",
-  "pubDate": "2026-12-10 19:16"
+  "notes": "1.390 设置页账号交互修复：\n1) 退出账号后名字右边的空胶囊不再残留（.chip 的 display:flex 压过 [hidden]，补了专属隐藏规则）；\n2) ChatGPT 退出后也有结果提示（正在退出 … / 已退出 ChatGPT 账号 / 35 秒未确认提示），重新登录自动清空；\n3) 「在浏览器授权」「取消」按次按钮规范改成 36 高 / r8 / 12·400 / 左右 14，文字不再撑满按钮；\n4) ChatGPT 二维码页与即梦统一：二维码 → 说明小字 → 按钮行 → 一次性验证码（有才显示，距按钮 8）。",
+  "pubDate": "2026-12-11 18:44"
 }
