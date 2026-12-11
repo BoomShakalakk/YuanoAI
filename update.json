@@ -1,12 +1,12 @@
 {
-  "version": "1.390",
-  "size": 3275186,
-  "sha256": "b593fa92db34e7625cf9a8746ef88aded8647ca884ac5a0bf10ca5353bebb054",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.390.zip",
+  "version": "1.391",
+  "size": 3275184,
+  "sha256": "e2b9eaa245d158e42ca102a0b383a6a9febbc95af77295133c0993d565159884",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.391.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.390.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-1.390.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.391.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-1.391.zip"
   ],
-  "notes": "1.390 设置页账号交互修复：\n1) 退出账号后名字右边的空胶囊不再残留（.chip 的 display:flex 压过 [hidden]，补了专属隐藏规则）；\n2) ChatGPT 退出后也有结果提示（正在退出 … / 已退出 ChatGPT 账号 / 35 秒未确认提示），重新登录自动清空；\n3) 「在浏览器授权」「取消」按次按钮规范改成 36 高 / r8 / 12·400 / 左右 14，文字不再撑满按钮；\n4) ChatGPT 二维码页与即梦统一：二维码 → 说明小字 → 按钮行 → 一次性验证码（有才显示，距按钮 8）。",
-  "pubDate": "2026-12-11 18:44"
+  "notes": "1.391 额度行排版微调：\n- 数字与单位间距 5px → 8px，「99%」和「5小时限额」不再粘连；\n- 标签去掉半角空格（「5小时限额」），数字与汉字回到正常字距，不再出现「5」到「小时」比外侧还宽；\n- 三条额度条（5小时限额 / 每周限额 / 积分）统一同一档密度。",
+  "pubDate": "2026-12-11 19:30"
 }
