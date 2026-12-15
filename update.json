@@ -1,12 +1,12 @@
 {
-  "version": "1.391",
-  "size": 3275184,
-  "sha256": "e2b9eaa245d158e42ca102a0b383a6a9febbc95af77295133c0993d565159884",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.391.zip",
+  "version": "1.411",
+  "size": 3299501,
+  "sha256": "251a9512579607c117cd69f674a1c0946400079049b3c32bcd9c31ff07e07383",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.411.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.391.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-1.391.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.411.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-1.411.zip"
   ],
-  "notes": "1.391 额度行排版微调：\n- 数字与单位间距 5px → 8px，「99%」和「5小时限额」不再粘连；\n- 标签去掉半角空格（「5小时限额」），数字与汉字回到正常字距，不再出现「5」到「小时」比外侧还宽；\n- 三条额度条（5小时限额 / 每周限额 / 积分）统一同一档密度。",
-  "pubDate": "2026-12-11 19:30"
+  "notes": "袁宇宙AI 1.411 · 参考图可直接粘贴\n- 参考图卡新增「载入粘贴板画面」整宽按钮，也可以直接 Ctrl+V；\n- 修长图粘贴只画出一部分、下半截全黑：改为直接取剪贴板里的原始 PNG 数据落盘，不再经位图重编码；读、写都按文件长度核对，不够就重读，仍不够会明确提示改用「选择本地图片」，不会再悄悄塞半张图；\n- 修「图片预览」里长图被裁掉下半截，现在按窗口大小等比缩；\n- 中转图读完即删，面板加载时清掉 3 天前的临时缓存目录；\n- 移除工具回退到 1.404 的形态（1.405 的移除模式撤下）。",
+  "pubDate": "2026-12-15 19:57"
 }
