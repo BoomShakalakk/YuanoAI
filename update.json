@@ -1,11 +1,12 @@
 {
-  "version": "1.411",
-  "size": 3301402,
-  "sha256": "ee1279e424a07a691b9dc5783ddfb0c4aa9f9c2822f34ca0db536eed61b5b595",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.411.zip",
+  "pubDate": "2026-12-16 18:41",
+  "notes": "袁宇宙AI 1.413 · 智能抠图 + 双引擎适配\n\n新增「智能抠图」二级页：\n- 只处理「当前选中图层」，链路与超清同一套（上传 → 建源节点 → 跑 → 取回），结果按「图层名_cutout-时间」存盘，可直接置入；\n- 预览窗可拖边框改大小，记住上次拖到的尺寸下次照开（最窄 540；窗口窄于 520 时收起两侧标签）；\n- 抠图记录：只写尺寸不写时间，缩略图用 224×224 裁切图，记录没变不重建，折叠自己管；\n- 抠图页与改图页的间距、积分块、按钮宽度统一按设计规范 v2.53 对齐。\n\n参考图粘贴：改由后台直接把图写进本次任务目录，长图不再只画一半、下半截全黑；按 PNG 文件尾校验完整性，没读全就重读。\n\n引擎：\n- 即梦 CLI 1.5.3 → 1.5.4（官方 2026-12-12，命令与参数契约零变化，schema 同 hash）；\n- Codex 0.177 → 0.178；「安装 Codex」不再写死旧版本，改为跟 version.json 的 engines.codex 走；\n- 在线升级落盘后会自动把两个 CLI 对齐到本版验证过的版本，失败只记录、不打断升级。",
+  "sha256": "921cb1813db0c1f9fea5d8747a75c3aad139dc60639cfd2bce8d3ac2ef73a421",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.413.zip",
+  "version": "1.413",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.411.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.413.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-1.413.zip"
   ],
-  "notes": "袁宇宙AI 1.411 · 参考图可直接粘贴\n- 参考图卡新增「载入粘贴板画面」整宽按钮：点一次读一次剪贴板；\n- 修长图粘贴只画出一部分、下半截全黑：改为由后台脚本把图直接写进本次任务目录，面板不再经手像素数据；同时按 PNG 文件尾校验完整性，没读全就重读，仍不全则明确报错，不会再塞半张图；\n- 修「图片预览」里长图被裁掉下半截，现在按窗口大小等比缩；\n- 中转图读完即删，面板加载时清掉 3 天前的临时缓存目录；\n- 移除工具回退到 1.404 的形态。",
-  "pubDate": "2026-12-15 20:10"
+  "size": 3333383
 }
