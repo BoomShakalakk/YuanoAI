@@ -1,12 +1,12 @@
 {
-  "pubDate": "2026-12-16 18:41",
-  "notes": "袁宇宙AI 1.413 · 智能抠图 + 双引擎适配\n\n新增「智能抠图」二级页：\n- 只处理「当前选中图层」，链路与超清同一套（上传 → 建源节点 → 跑 → 取回），结果按「图层名_cutout-时间」存盘，可直接置入；\n- 预览窗可拖边框改大小，记住上次拖到的尺寸下次照开（最窄 540；窗口窄于 520 时收起两侧标签）；\n- 抠图记录：只写尺寸不写时间，缩略图用 224×224 裁切图，记录没变不重建，折叠自己管；\n- 抠图页与改图页的间距、积分块、按钮宽度统一按设计规范 v2.53 对齐。\n\n参考图粘贴：改由后台直接把图写进本次任务目录，长图不再只画一半、下半截全黑；按 PNG 文件尾校验完整性，没读全就重读。\n\n引擎：\n- 即梦 CLI 1.5.3 → 1.5.4（官方 2026-12-12，命令与参数契约零变化，schema 同 hash）；\n- Codex 0.177 → 0.178；「安装 Codex」不再写死旧版本，改为跟 version.json 的 engines.codex 走；\n- 在线升级落盘后会自动把两个 CLI 对齐到本版验证过的版本，失败只记录、不打断升级。",
-  "sha256": "921cb1813db0c1f9fea5d8747a75c3aad139dc60639cfd2bce8d3ac2ef73a421",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.413.zip",
-  "version": "1.413",
+  "size": 3354478,
+  "version": "1.415",
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.415.zip",
+  "notes": "1.415 更新：提示词卡头四颗按钮 + 选中态统一\n\n【提示词卡头】\n· 预设 / 优化 / 还原 / 清空 四颗统一两字等宽 48、字号 12px、默认不描边\n· 不可用态用实色压暗（#343434 底 / #5E5E5E 字），空框时后三颗明显变暗\n· 蓝描边只留给\"选中\"的那一颗，不再有一直亮着的假选中\n· 优化提示词进行中，那颗原位变「取消」，可随时中断，不用再等 4 分钟超时\n· 预设展开后原位换字「取消」，再点一下收起\n· 修：光标刚进输入框、还没打字时「清空」两个字提前变亮\n\n【选中态】\n· 预设展开与切图宽度 chip（750/790/1080/1500）统一同一块蓝色 #2F3B44\n· 图标格选中效果对齐分辨率分段控件（同底色、同浅蓝边）\n\n【文件瘦身】\n· 回退到稳定版：上一轮的历史合并改动会让瘦身整体失效，已整份还原\n\n安装：解压覆盖到 Photoshop 的 Plug-ins 目录，重启 Photoshop 生效。",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.413.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-1.413.zip"
+    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.415.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-1.415.zip"
   ],
-  "size": 3333383
+  "pubDate": "2026-12-17 19:13",
+  "sha256": "a45727b1fdd0df46e953b8a44f9d87ab6c52e35f9609a8ff3bb8e63721730d6e"
 }
