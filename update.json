@@ -8,5 +8,6 @@
   "urls": [
     "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-1.418-win.zip",
     "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-1.418-win.zip"
-  ]
+  ],
+  "platform": "win"
 }
