@@ -3,7 +3,7 @@
 > 适用：Photoshop UXP 面板插件（pluginId `com.localstudio.smartedit`）
 > 状态：**已定稿，按此执行**。v1 中与本文件冲突的条目以本文件为准。
 > 变更基准：v1（色彩/字号/基础圆角/按钮尺寸）+ v2 新增（胶囊圆角规则、状态标签、滑块、拖拽动效、缩略图规格）
-> 最新版本：**v2.53**（新增 §7.3.1.1「主按钮内的积分块」唯一写法：照 `#generateCost` 的 1.396 口径，flex 居中 + 行高 1 + `top:0`，禁止旧的 `line-height:18px` + `top:-1px`；抠图页按此对齐）
+> 最新版本：**v2.70**（新增 §99「信息行右侧尺寸位」：放的是**当前作用区域的尺寸**——扩图页框选后变 `选区 W × H px`、没框选是 `画布 W × H px`，左侧状态行不再重复同一个数字；抠图页同一语义，切图/瘦身固定画布）
 
 ---
 
@@ -90,6 +90,26 @@
 - 卡片间距 10；分组间距 16。
 - 文案与控件之间 6；图标与文字之间 6。
 - 参考图网格：卡片 100×100，间距 8。
+
+### 5.1 卡片 → 信息行 → 主按钮的竖向节奏（v2.68 定稿，硬规则）
+
+所有带主按钮的页面，页面底部固定是这三段，顺序不许变：
+
+```
+… 最后一张卡
+      ↓ 12
+信息行（.statusRow：左提示语 + 右数值）
+      ↓ 12
+主按钮（.primary，margin-top 必须为 0）
+```
+
+- **间距只有一个来源**：`.statusRow { margin:12px 0; }`。卡片和主按钮都不许再多写一份，否则 12 会叠成 20/22/28。
+- **卡片下边距必须归 0**：页面容器是 flex 列时（`#editorPage` / `#repairPage` / `#cutoutPage` / `#slimPage` / `#expandPage`）相邻外边距**不合并**，卡片自带的 10 会和状态行的 12 相加成 22；块级容器（`#slicePage` / `#iconPage`）虽然会合并，也一律写 0，避免两类页面出现 2px 的差。
+- **折叠卡要用 `!important`**：`setDisclosure()` 收起时会给卡头内联写 `margin-bottom:8`，内联样式压过样式表，凡是「可折叠卡 + 紧跟信息行」的组合（如 `#expandPromptCard`）必须写 `margin:0 !important`。
+- **主按钮一律 `margin-top:0`**：`#generate` / `#repairStart` / `#cutoutStart` / `#sliceStart` / `#slimStart` / `#opStart` / `#iconPlace` / `#iconPaste` / `#iconHaierPlace` 都不许自带间距；`#iconIfyPage .statusRow + #iconPlace` 这类「按钮单独 8」的旧写法已全部作废。
+- **信息行依然贴在主按钮上方**，不许放回页面顶部（v2.68 把切图页、文件瘦身页从顶部挪下来，与改图 / 修复 / 抠图 / 扩图 / 图标三页一致）。
+- 验收：截图后逐像素量「卡片下边框 → 信息行文字行盒顶」和「信息行行盒底 → 主按钮上边框」两段，都必须等于 12（2× 截图即 24px，允许 ±1px 抗锯齿误差）。**别拿"字形"当边界**，行盒上下各含约 1.6px 的字体留白，量字形会得出 9 / 19 这种假不对称。
+
 
 ---
 
@@ -289,6 +309,7 @@
 | `layer.delete()` 删图层 | 无副作用 | 会先把该层**选中** → 它所在的分组被 Photoshop 展开 | 展开别在这里治，交给收尾的 `restoreExpandedMap` 统一恢复 |
 | 恢复分组展开状态用一整批 `batchPlay` set `layerSectionExpanded` | 正常 | 混进**一个已被删掉的组 id** 就整批抛错，一条都不恢复 → 图层面板摊开一堆 | 先用 `readExpandedMap` 拿当前存活的分组当白名单过滤，再整批写回；仍失败则退化成逐条、坏的单独跳过 |
 | 遍历 `doc.layers` 读图层树 | 无副作用 | **图层面板的分组全部被展开**，且不会自己收回 | 遍历前 `readExpandedMap` 记、遍历完 `restoreExpandedMap` 写回（slim.js 现成实现） |
+
 
 **兜底规则（硬）**：凡是"必须让用户看见"的状态差异（禁用变暗、激活蓝边），JS 里同时写一份内联样式（`node.style.backgroundColor` / `borderColor` / `span.style.color`），可用时清空内联回落到 CSS。内联样式在 UXP 里一定被渲染，这是唯一 100% 稳的通道 —— 只在 Edge 里渲染效果图验证过的样式，不算验证过。
 
@@ -509,6 +530,9 @@ UXP 面板两平台共用同一渲染内核，**色值、圆角、描边、投�
 
 | 版本 | 变更 |
 |---|---|
+| v2.70 | 1.418w：**新增 §99「信息行右侧尺寸位放的是『当前作用区域的尺寸』」**。起因：扩图页框选后，右侧一直只报画布尺寸，用户没法判断这块值不值得上 4K。改为：**框选了 → `选区 W × H px`，没框选 → `画布 W × H px`**；左侧状态行只留动作引导（「已框选 · 点「开始扩图」只补这块」），**不重复同一个尺寸数字**。抠图页本来就是这套语义（跟着选区/整层模式变），切图页与瘦身页是整幅操作，固定 `画布 W × H px`。**首版只挂 PS 的选区通知，真机上框选后纹丝不动**（面板没聚焦时 UXP 不派发 `onSelectionChange`）——改为面板自己 700ms 读一次，读法必须是轻量 `batchPlay` 取矩形，不能用 `imaging.getSelection`（会按选区尺寸分配几十 MB 像素）。包 3388771 B / `panel.js D0495126` + `photoshop-io.js 39CD39E0`，三处装机哈希一致 |
+| v2.69 | 1.418p~v：**文件瘦身页新增「覆盖原档 / 创建副本」落盘分档，并把 UXP 保存链路一次性钉死**（新增 §97、§98）。UI 侧：分档收在「保存」卡里（`.specCard` + `specCardHead`，与切图页「输出」卡里的落点分档同一套 `.segment`/`.segItem`），放在「清理冗余数据」卡下方、预估卡上方，三项间距同为 10；两档默认「创建副本」，选择存 `localStorage`（`smartedit.slim.save.v1`），与切图页落点分档同一写法（事件走 `.segItem` 的 `closest`）。引擎侧：落盘放在收尾模态最后一步（所有瘦身动作之后）。**踩了 5 轮才通，坑全在 §97**：① `lfs.getEntryWithUrl` 只认 `file:///C:/...`，直接给 `C:\...` 抛错；② batchPlay `save` 的 `in._path` 给 native 路径报 `invalid file token used`，给 `createSessionToken` 的令牌则弹「存储为」——两条都不通；③ `doc.saveAs` 在真机上报 `is not a function`，因为它是**对象**，方法是 `doc.saveAs.psd/psb/png/jpg`；④ 诊断日志写 `Documents` 下被静默拒，必须写 `lfs.getDataFolder()`；⑤ UXP External 里 1.413~1.417 五个旧版本目录并存，PS 抢加载旧代码，「改了没反应」全是这个。最终 `doc.saveAs.psd(entry,{embedColorProfile:true,maximizeCompatibility:false},true)` 静默出副本、`doc.save()` 覆盖原档，全程无弹窗。包 3387338 B / `panel.js/41D76C40`，三处哈希一致；瘦身页信息行恢复成「画布 W × H px」（排障用的「模块 1.418x」只留在 `SLIM_BUILD` 常量里，不上界面） |
+| v2.68 | 1.418o：**新增 §5.1「卡片 → 信息行 → 主按钮的竖向节奏」**（硬规则）。起因：用户同屏对比四页截图，扩图页信息行与卡片的间距明显比别人大。逐页像素实测，八页的「卡底 → 信息行 → 主按钮」原本是 5 套数字：改图 8+12=20、修复 16+12=28、抠图 10+12=22、切图 12+12=24（唯一达标）、瘦身 10+12、扩图 8+12（**折叠卡被 `setDisclosure` 的内联 `margin-bottom:8` 又压过样式表，改成 0 也没生效**）、图标三页 12+8（按钮自己带 8，反而最紧）。统一为「卡底 12 / 信息行 12 / 主按钮 `margin-top:0`」，实现要点写进条款：① `.statusRow{margin:12px 0}` 是唯一间距来源；② 紧邻状态行的卡片下边距归 0（`#settingsCard`、`#repairDetailBlock` 16→0、`.cutoutShotCard`、`#slimPage .specCard`、`#expandPromptCard`、图标三页 `.specCard`），因为 flex 列不合并外边距会相加；③ 折叠卡必须 `margin:0 !important` 压内联；④ 主按钮间距全部清零（`#sliceStart`、`#slimStart`、`#iconPlace`/`#iconPaste`/`#iconHaierPlace` 原 8）。同时把切图页、文件瘦身页的信息行从页面顶部挪到主按钮上方，与其余六页一致。包 3382855 B / `panel.css/0FCADF43`，三处装机哈希一致 |
 | v2.67 | 1.415i（文件瘦身 · 回退）：**slim.js 整份退回改动前**。v2.65 / v2.66 那两轮改动（suspendHistory 合并历史 + restoreExpandedMap 白名单）在真机上仍然让瘦身"全部失效"，用户要求退回原版。已把 `slim.js` 恢复到改动前状态（**12937 B，与原始字节数完全一致、无任何 1.415i 残留**）：`executeAsModal(async () => …)` 无 suspend 包装、`removeLayer()` 保持 `layer.delete()` 优先、`restoreExpandedMap()` 恢复成单次 batchPlay 原样。包体回到 3354478 B。**本轮 UI 改动全部保留**：预设/切图 chip 同色 `#2F3B44`、图标格对齐分段控件、预设展开换字「取消」+ 裸绑 click。`--accent-sel-soft` 与预设换字在装机里均已确认存在。<br>**教训（写给后续）**：`slim.js` 的删除/栅格化/重存在这台机器上非常敏感，动它必须能真机逐步验证；不能只凭"API 文档上应该能用"。历史合并与展开恢复这两件事**暂缓**，没有真机可验证的环境就别再改，重复破坏一次的成本远大于收益。 |
 | v2.66 | 1.415i（文件瘦身 · 抢修）：**修 v2.65 引入的"瘦身项目全失效"**。两个原因：<br>① `suspendHistory` 是裸调用的，`context.hostControl` 在真机上拿不到时直接抛 TypeError，把整个 `executeAsModal` 打断 —— 删隐藏 / 删空 / 栅格化 / 重存一个都没跑。改为先判 `context.hostControl && typeof suspendHistory === "function"`，拿不到就 `history = null` 退回不合并；`resumeHistory` 也只在 `history` 存在时才调。<br>② 我为了"删除时不展开组"把 `removeLayer()` 换成优先 `batchPlay({_obj:"delete",_target:[{_ref:"layer",_id}]})`，真机是**静默成功但层没删**，`deleteHidden` 空转 10 个 pass，用户看到的就是"删除完全失效"。已还原成 `layer.delete()` 优先。<br>展开问题仍旧靠 `restoreExpandedMap` 收尾解决，并给它加了**存活白名单**（先 `readExpandedMap` 拿当前还存在的组，过滤掉已被删掉的 id 再整批写回，整批失败再逐条跳过），这样"删完全展开"也一并治住了。<br>包体 3355654 B / `sha256 6d28b9ab…`，两处装机哈希一致。**教训：合并历史/美化面板这类"顺手优化"绝不能挡住主功能，一律 try 兜底 + 拿不到就退老行为。** |
 | v2.65 | 1.415i（文件瘦身）：**两处 PS 行为修正，都已写进 §7.3.3 UXP 表**。<br>① **删除隐藏图层的历史记录合并成一条**：`slim()` 原来只靠 `core.executeAsModal` 包着，误以为「同一个 modal = 一步历史」，实际 modal 内每个 `batchPlay` / `layer.delete()` 各记一条，删 20 层就刷 20 条。改为 `executeAsModal(async context => …)` 里用 `context.hostControl.suspendHistory({documentID, name:"袁宇宙AI · 文件瘦身"})` 包住 ①②③③.5，`finally` 里 `resumeHistory(history, false)` 提交；④ 重存是 save、不写历史，放在 suspend 外面。<br>② **删除完不再展开所有图层**：两个原因一起修 —— a) `removeLayer()` 原来优先 `layer.delete()`，它会先选中该层、连带把所在分组展开，改成先按 `_id` batchPlay 直删、失败才退回；b) `restoreExpandedMap()` 原来把几百条 `layerSectionExpanded` 塞进**一次** `batchPlay`，只要混进一个已被删掉的组 id 就整批抛错、一条都不恢复，改成整批失败后退化为逐条执行、坏的跳过。<br>包体 3355217 B / `sha256 0156e71c…`，两处装机哈希一致 |
@@ -767,4 +791,25 @@ UXP 面板两平台共用同一渲染内核，**色值、圆角、描边、投�
 95. **记录区命名与折叠（1.157）**：两个记录区的标题一律 4 字——「改图记录」「修复记录」，计数用全角括号「（N）」，禁止一个 6 字一个 4 字。折叠状态默认**展开**，并持久化到 `localStorage`：键 `smartedit.open.edit` / `smartedit.open.repair`，值 `"0"` 表示收起，缺省即展开；「改图设置」仍只在本次会话内记忆，不落盘。
 
 96. **文案对齐 Photoshop 官方中文（1.157 起）**：面板里凡是 PS 已有对应概念的词，直接用 PS 语言包（`Locales/zh_CN/Support Files/tw10428_Photoshop_zh_CN.dat`）里的官方译法，不自造：JPEG 压缩率写「品质」（PS 全库无「质量」这个词表示该含义）；删除隐藏层写「删除隐藏图层」；栅格化写「栅格化智能对象」；PSD 兼容选项写「最大兼容」；选区相关写「载入选区」；文档尺寸优先写「文档 W × H px」；保存类动作用「存储 / 存储为」（PS 不叫「保存」）。
+
+97. **UXP 落盘只有一条能走：`doc.saveAs.<格式>(entry, opts, asCopy)`（1.418 钉死，勿再试别的）**：文件瘦身要"静默出一个副本"，先后试了四种写法，只有最后一种在 PS 2026 真机上成立：
+    - ❌ **`lfs.getEntryWithUrl(nativePath)`**：只认 `file:///C:/...` 这种 URL。直接传 `C:\Users\...` 要么抛错、要么**既不 resolve 也不 reject**（面板卡死），所以一律先过 `entryUrl()`（逐段 `encodeURIComponent`、保留盘符冒号，写法抄 `slice-export.js`），并套 8 秒超时兜底。
+    - ❌ **batchPlay `save` + `in:{_path: nativePath, _kind:"local"}`**：报 `invalid file token used` —— PS 把这个字段当令牌解析，不认路径。
+    - ❌ **batchPlay `save` + `in:{_path: createSessionToken(file), _kind:"local"}`**：不报错，直接弹「存储为」对话框等用户选路径（`dialogOptions: dontDisplay` 压不住），`as` 里补 `maximizeCompatibility` 也不管用。
+    - ✅ **`Document.saveAs` 是"按格式分包的对象"，不是函数**：`doc.saveAs.psd(entry, {embedColorProfile:true, maximizeCompatibility:false}, true)`。第三个参数 `true` = **存副本且文档仍指向原档**；PSB 走 `doc.saveAs.psb`，PNG/JPG 走 `doc.saveAs.png/jpg`（切图导出里 `piece.saveAs.png(entry, {compression:6}, true)` 一直是这么用的，可直接参照）。全程零对话框。
+    - ✅ **覆盖原档**：`doc.save()`，存到文档当前路径，不需要路径也不需要令牌。
+    - 流程：`folder.createFile(名字, {overwrite:true})` → `saveAs.<格式>(..., true)`；失败时 `file.delete()` 把刚建的空文件删掉，别留 0 字节垃圾。文档没有 `path`（未存过盘）时两档都做不了，如实报「文档还没保存过」。
+    - **替掉 §89 末段那条旧结论**（「.psd 走 `photoshop35Format`、靠 save 重存」）：那条的 save 会在真机弹框，已废。
+    - **诊断日志只能写 `lfs.getDataFolder()`**（插件数据目录 `…\PluginsStorage\PHSP\27\External\com.localstudio.smartedit\PluginData`）。写 `Documents\SmartEdit-Work` 会被静默拒绝，`catch` 吞掉之后表现成「日志不存在」，极易误判成「代码没跑」。
+
+98. **「改了没反应」先查插件目录残留（1.418）**：UXP External 下曾同时存在 `com.localstudio.smartedit_1.413.0_standalone` ~ `_1.418.0_standalone` 六个目录，**id 完全相同**，PS 会抢加载旧的那份 —— 现象是界面/行为停在几个版本前，即便 `Plug-ins` 与 `1.418` 目录的文件哈希都已是新的。规则：① 打包脚本铺完新版本后，把同 id 的旧版本目录删掉，只留一份；② 改完代码必须**完全退出 Photoshop 再打开**（UXP 只在启动时扫描），关面板窗不重载；③ 排障时用一个不上界面的常量（如 `slim.js` 的 `SLIM_BUILD`）确认 PS 里跑的是哪一份，确认完从界面上撤掉，别把版本号写进用户能看到的信息行。
+
+99. **信息行右侧的尺寸位＝「当前作用区域的尺寸」，不是固定报画布**（1.418w）。主按钮上方那行 `.statusRow` 是「左状态 + 右尺寸」，右侧 `.scope` 要回答的是**这次操作到底作用在哪、那块多大**：
+    - **扩图页**：PS 里有选区 → `选区 1024 × 768 px`；没有选区 → `画布 4096 × 4096 px`。用户靠它判断这块值不值得上 4K。
+    - **抠图页**：同一语义，跟着「选区 / 整层」模式变，不写死前缀。
+    - **切图页 / 文件瘦身页**：整幅操作，固定 `画布 W × H px`。
+    - 写法统一：前缀 + `W × H` + ` px`，乘号两侧各一个空格；数字用等宽（`.tnum`）。
+    - **左侧状态行不再重复同一个数字**：有尺寸位了，左边只写动作引导（「已框选 · 点「开始扩图」只补这块」），一行里出现两遍同样的 `1024 × 768` 是错的。
+    - **尺寸必须自己轮询，不能只等 PS 的选区通知**（1.418x 实测）：`onSelectionChange` 在面板没聚焦时不派发，用户框完选区、面板纹丝不动 —— 1.418i 提交时已经吃过一次同样的亏。做法：扩图页 700ms 一次自己读，只在「页内 + `!document.hidden` + 没在跑任务」时执行，key 没变不重画，每 4 拍强制重画一次兜住换文档。
+    - **轮询读选区必须轻量**：用 `batchPlay({_obj:"get", _target:[{_property:"selection"}]})` 只取矩形描述（`selectionBoxLight`）；**绝不要**拿 `imaging.getSelection` 去轮询 —— 它按选区尺寸分配整块像素缓冲（4000×4000 约 60MB），半秒一次能把面板拖死。单位只认 `pixelsUnit`/`#Pxl`，标尺被改成 cm/inch 时返回 undefined，降级成低频重读，**宁可显示旧值也不显示换算错的数字**。
 
