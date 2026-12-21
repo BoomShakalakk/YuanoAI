@@ -1,6 +1,6 @@
 # 袁宇宙AI · Photoshop 插件
 
-在 Photoshop 面板里直接用即梦（Seedream）和 ChatGPT 出图、扩图、抠图、切图、找图标、瘦身文件，不用来回切软件复制粘贴。Windows / macOS 通用（UXP 插件）。
+在 Photoshop 面板里直接用即梦（Seedream）和 ChatGPT 改图、高清修复、扩图、抠图、切图、找图标、瘦身文件，不用来回切软件复制粘贴。Windows / macOS 通用（UXP 插件）。
 
 **不用 API Key、不用另开接口计费。** 插件走的是官方客户端那条线（即梦的画布 CLI + Codex CLI），你在面板里扫码登录自己的即梦账号、登录 ChatGPT，花的就是你账号里本来就有的积分和订阅额度 —— 不按 token 另算钱，也不需要去申请任何开发者密钥。
 
