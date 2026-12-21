@@ -2,7 +2,22 @@
 
 在 Photoshop 面板里直接用即梦（Seedream）和 ChatGPT 出图、扩图、切图、找图标、瘦身文件，不用来回切软件复制粘贴。Windows / macOS 通用（UXP 插件）。
 
+**不用 API Key、不用另开接口计费。** 插件走的是官方客户端那条线（即梦的画布 CLI + Codex CLI），你在面板里扫码登录自己的即梦账号、登录 ChatGPT，花的就是你账号里本来就有的积分和订阅额度 —— 不按 token 另算钱，也不需要去申请任何开发者密钥。
+
 **当前版本：2.0.0**（2026-12-21）· [下载](https://github.com/BoomShakalakk/YuanoAI/releases/latest) · [更新说明](https://github.com/BoomShakalakk/YuanoAI/releases)
+
+---
+
+## 为什么不需要 API
+
+| | 需要 API 的方案 | 这个插件 |
+|---|---|---|
+| 凭证 | 申请 API Key、绑卡 | 扫码 / 账号登录，无密钥 |
+| 计费 | 按 token 或按张另算 | 消耗你即梦账号里的积分、ChatGPT 订阅额度 |
+| 会员权益 | 不继承 | 继承（比如年会员送的某档 0 积分照样生效） |
+| 能用到的东西 | 只有开放出来的接口 | 和网页 / 客户端里能用的模型、参数一致 |
+
+代价是必须本机登录：即梦要扫码一次，ChatGPT 要装好并登录 Codex CLI（面板「设置」里会告诉你是哪条没过）。
 
 ---
 
