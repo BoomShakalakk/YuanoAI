@@ -1,13 +1,27 @@
 {
-  "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.0-win.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.0.0-win.zip"
-  ],
-  "size": 3398494,
   "version": "2.0.0",
-  "pubDate": "2026-12-21 17:01",
-  "sha256": "8c8b4278d2d5010a13d480ccc7590fe6cc90db5cb1abf6c4b449ae4a679fd564",
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.0-win.zip",
-  "platform": "win",
-  "notes": "袁宇宙AI 2.0.0 · 报价与透明背景\n\n对比基线：v1.418 → v2.0.0\n\n【版本号换成新规则】\n· 从这一版起，版本号改成「主.功能.修复」三段：大改动升主版本，一批新功能升中位，只修问题升末位\n· 这一版是 2.0.0，作为新基线；下次有新增功能是 2.1，只修问题是 2.0.1\n· 面板「关于」和在线更新里显示的版本号同步改成三段\n\n【新增：每档直接显示要扣多少积分】\n· 模型、尺寸切到哪一档，主按钮右侧就显示这一单预计扣多少分，不用提交后再看余额少了多少\n· 新装第一次打开就有数：13 个「模型 + 尺寸」档已逐档向即梦问过价，按单张记\n· 张数改了数字跟着乘：4 张就是单价 × 4，标题上写清「单价 X × 4 张」\n· 提交时按服务端报价核对一遍，报价比显示的高就在扣分前停住，不会白扣\n· 这一档还没有价就显示「—」，不再拿 0 冒充（0 分是账号权益，不是没价）\n· 价目表按即梦账号分开存：换账号不会把上一个账号的 0 分权益算到你头上\n· 账号权益让某一档不扣分时，跑过一单就按你的账号记住并显示「0」\n\n【智能改图：背景三档】\n· 「改图设置」里羽化下面多了「背景」：自动 / 保留背景 / 透明背景，默认自动\n· 只有 5.5 能点「透明背景」；切到别的模型，这一格变灰，自动和保留背景照常可选\n· 选「透明背景」只出素材，落在画布中央，位置自己拖 —— 不再硬对选区、不再撑蒙版\n· 出图后会核一下这张到底带不带透明通道：没出透明底会直说，可以重试一次\n· 收起「改图设置」时摘要里也写着背景档位，不用展开就知道这单会不会出透明素材\n· 用 ChatGPT 时摘要固定显示「背景 自动」（那一侧没有这个参数，不会把即梦的选择带过去）\n· 背景选择随这一单记住，再次生成或重新编辑都沿用\n\n【修】\n· 4.7 + 2K、5.0 Lite + 2K 不再被错记成「0 积分」，0 只认服务端报价和真实扣费\n· 提交失败（一分没扣）不再被当成「这一档不扣分」写进价目表\n· 张数从 4 改成 1 后，价格不会残留上次那张整单扣费\n· 账号权益 0 分的档位，积分数字不再被藏掉\n· 收起态漏显示背景项的问题（含 ChatGPT 被选中时）\n\n安装：解压覆盖到 Photoshop 的 Plug-ins 目录，重启 Photoshop 生效。"
+  "pubDate": "2026-12-21 18:34",
+  "builds": {
+    "mac": {
+      "sha256": "78d03d60ee5a81a8055440e63b0c3b37c3f408cea5ea80e5114ad7b56f646af0",
+      "platform": "mac",
+      "size": 3386634,
+      "urls": [
+        "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.0-mac.zip",
+        "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.0.0-mac.zip"
+      ],
+      "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.0-mac.zip"
+    },
+    "win": {
+      "sha256": "04ceece4d231a75ef67525cf3bd75b7fdcf44d59460e44546b3fcdcd6f7f0f67",
+      "platform": "win",
+      "size": 3400081,
+      "urls": [
+        "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.0-win.zip",
+        "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.0.0-win.zip"
+      ],
+      "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.0-win.zip"
+    }
+  },
+  "notes": "袁宇宙AI 2.0.0 · 报价与透明背景\n\n对比基线：v1.418 → v2.0.0\n\n【版本号换成新规则】\n· 从这一版起，版本号改成「主.功能.修复」三段：大改动升主版本，一批新功能升中位，只修问题升末位\n· 这一版是 2.0.0，作为新基线；下次有新增功能是 2.1，只修问题是 2.0.1\n· 面板「关于」和在线更新里显示的版本号同步改成三段\n\n【新增：首次安装不用再选工作目录】\n· 第一次打开面板，工作目录自动建在「文档 / SmartEdit-Work」并直接绑上，不用再点「选择目录」一层层翻文件夹\n· 目录不存在就自己建；助手没起来，面板会自己把它拉起来，装完插件就能直接出图\n· 想换地方还是「设置 → 工作目录 → 选择目录」，换过之后以你选的为准，自动建的那个不会再来抢\n\n【新增：每档直接显示要扣多少积分】\n· 模型、尺寸切到哪一档，主按钮右侧就显示这一单预计扣多少分，不用提交后再看余额少了多少\n· 新装第一次打开就有数：13 个「模型 + 尺寸」档已逐档向即梦问过价，按单张记\n· 张数改了数字跟着乘：4 张就是单价 × 4，标题上写清「单价 X × 4 张」\n· 提交时按服务端报价核对一遍，报价比显示的高就在扣分前停住，不会白扣\n· 这一档还没有价就显示「—」，不再拿 0 冒充（0 分是账号权益，不是没价）\n· 价目表按即梦账号分开存：换账号不会把上一个账号的 0 分权益算到你头上\n· 账号权益让某一档不扣分时，跑过一单就按你的账号记住并显示「0」\n\n【智能改图：背景三档】\n· 「改图设置」里羽化下面多了「背景」：自动 / 保留背景 / 透明背景，默认自动\n· 只有 5.5 能点「透明背景」；切到别的模型，这一格变灰，自动和保留背景照常可选\n· 选「透明背景」只出素材，落在画布中央，位置自己拖 —— 不再硬对选区、不再撑蒙版\n· 出图后会核一下这张到底带不带透明通道：没出透明底会直说，可以重试一次\n· 收起「改图设置」时摘要里也写着背景档位，不用展开就知道这单会不会出透明素材\n· 用 ChatGPT 时摘要固定显示「背景 自动」（那一侧没有这个参数，不会把即梦的选择带过去）\n· 背景选择随这一单记住，再次生成或重新编辑都沿用\n\n【修】\n· 4.7 + 2K、5.0 Lite + 2K 不再被错记成「0 积分」，0 只认服务端报价和真实扣费\n· 提交失败（一分没扣）不再被当成「这一档不扣分」写进价目表\n· 张数从 4 改成 1 后，价格不会残留上次那张整单扣费\n· 账号权益 0 分的档位，积分数字不再被藏掉\n· 收起态漏显示背景项的问题（含 ChatGPT 被选中时）\n\n安装：解压覆盖到 Photoshop 的 Plug-ins 目录，重启 Photoshop 生效。\nWindows 默认 C:\\Program Files\\Adobe\\Adobe Photoshop 2026\\Plug-ins\\，macOS 默认 /Applications/Adobe Photoshop 2026/Plug-ins/。"
 }
