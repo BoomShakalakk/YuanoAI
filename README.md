@@ -31,6 +31,17 @@
 
 ---
 
+## 工作目录和本地助手
+
+面板自己不算图，真正干活的是一个本地助手（Node 后台进程），它去调即梦和 Codex 的 CLI。两者靠一个文件夹对接 —— 这个文件夹就是「工作目录」：
+
+- **首次打开面板会自动把工作目录建在「文档 / SmartEdit-Work」并直接绑上**，不用手动挑目录，也不用另开窗口去启动什么。目录不存在就建一个；助手没起来，面板会自己把它拉起来。
+- 想换地方：面板「设置 → 工作目录 → 选择目录」，选一次就记住，之后一直用它，自动建的那个不会再来抢。
+- 目录里是每个任务的输入图、输出图、请求参数和历史记录。换目录不会把旧记录搬过去，删掉目录等于清掉历史。
+- 助手在不在线看面板上的状态点；真起不来时主按钮会变成「一键修复」，点一下会重新拉起，并把装助手的目录打开（里面有 `run.log`）。
+
+---
+
 ## 功能
 
 **智能改图**
@@ -65,13 +76,17 @@
 
 ## 安装
 
-1. 从 [Releases](https://github.com/BoomShakalakk/YuanoAI/releases/latest) 下载 `yuanyuzhou-ai-<版本>-win.zip`
-2. 解压得到 `袁宇宙AI-Win` 文件夹，整个复制到 Photoshop 的 `Plug-ins` 目录
-   - Windows 默认：`C:\Program Files\Adobe\Adobe Photoshop 2026\Plug-ins\`
-3. 重启 Photoshop，在「增效工具 / 插件」里打开「袁宇宙AI」
-4. 首次使用在面板里扫码登录即梦；ChatGPT 那条线需要本机装好并登录 Codex CLI
+Windows 和 macOS 的步骤完全一样，只差第 2 步的 `Plug-ins` 默认位置。
 
-升级：解压覆盖同一个 `袁宇宙AI-Win` 文件夹，完全退出 Photoshop 再打开。
+1. 从 [Releases](https://github.com/BoomShakalakk/YuanoAI/releases/latest) 下载对应平台的包：Windows 是 `yuanyuzhou-ai-<版本>-win.zip`，macOS 是 `yuanyuzhou-ai-<版本>-mac.zip`
+2. 解压得到整个文件夹（`袁宇宙AI-Win` / `袁宇宙AI-Mac`），放进去 Photoshop 的 `Plug-ins` 目录
+   - Windows 默认：`C:\Program Files\Adobe\Adobe Photoshop 2026\Plug-ins\`
+   - macOS 默认：`/Applications/Adobe Photoshop 2026/Plug-ins/`
+   - 装在别的年份或别的盘，就换成对应 `Adobe Photoshop <年份>` 下的 `Plug-ins`
+3. 重启 Photoshop，在「增效工具 / 插件」里打开「袁宇宙AI」
+4. 首次打开面板会自动建好工作目录并拉起助手；扫码登录即梦，ChatGPT 那条线需要本机装好并登录 Codex CLI
+
+升级：解压覆盖同一个文件夹（别改名、别分两个目录并放），完全退出 Photoshop 再打开。
 
 ---
 
