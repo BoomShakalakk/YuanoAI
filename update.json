@@ -17,8 +17,8 @@
     "mac": {
       "version": "2.0.3",
       "platform": "mac",
-      "size": 3400285,
-      "sha256": "62fb8b0d1d357548ca1cd1fce8acd78ba1bddb20cc60dd836160fa54c7a9af7b",
+      "size": 3381582,
+      "sha256": "a0290c905aa6daf75424b46798e25d23c27a7dec8a0e225420f9140e4a722b1f",
       "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.3-mac.zip",
       "urls": [
         "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.3-mac.zip",
