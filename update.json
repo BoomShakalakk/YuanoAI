@@ -1,13 +1,29 @@
 {
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.3-win.zip",
-  "size": 3408705,
   "version": "2.0.3",
-  "sha256": "dbaac541171e35ca11d8ca4d2ddcab7236a274be3381f18ea44e89856c7dae0c",
-  "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.3-win.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.0.3-win.zip"
-  ],
   "pubDate": "2026-12-22 19:01",
   "notes": "袁宇宙AI 2.0.3\n\n对比基线：v2.0.1 → v2.0.3\n\n【新增：框选扩图只补一块】\n· 在扩图页框住一块再扩，只补框里那块 —— 原画面不重画、画布不放大，补出来的内容按蒙版合回图层，框外一个像素都不动\n· 送去生成的范围取「能盖住选区的最小标准画幅」，回来按蒙版对齐合回，所见即所得\n· 框选时提示词自动换成扩图口径：框里以前存着的「补齐四周」整幅语句，不会再被带进框选\n\n【改进：预设提示词整体重写】\n· 光影融合 / 产品精修 / 换背景 / 局部重绘 / 去杂物 / 质感增强 六个预设，加上扩图默认词，全部换成更短、更通用的写法：只讲要动什么、其余保持不变。字数少了一半，跑偏明显减少\n· 光影融合现在只调整产品的光影、明暗、色温和环境反射，并按承载面材质生成接触阴影、投影与倒影，背景完全不动\n\n【修：价目表把 5.0 Lite 2K 显示成 ✦1】\n· 单价只认服务端报价（每单即梦返回的那份），不再用「提交前后余额差」反推 —— 别的任务同时扣分时，那 1 分会被错记到这个模型头上，明明免费却显示 ✦1\n· 旧的推算表会清一次，之前被顶错的值一起带走\n\n【修：提交要等很久、扩图途中突然说「请先登录即梦」】\n· 即梦命令改成排队执行：提交、检查登录态、刷报价不再同时抢同一个账号。以前并发会让登录态检查失败，面板把「没查出来」当成「没登录」，正在扩图就会突然要你登录\n· 现在查不出来只提示「登录态正在刷新，稍等两秒再点一次」，真的掉登录才让你去登录\n· 有任务在跑时，后台读额度、刷报价、补缩略图一律让路，不再跟提交抢通道\n\n【修：ChatGPT 生图报「额度用尽」，可额度还在】\n· 图片通道另有一条更短的限流：连着生图时，第三张会被挡回来。以前这句统一被翻成「Codex 额度用尽」，可面板上 5 小时还剩 75%\n· 现在分开说：限流就写「图片通道被限流 · 不是额度用完，别连拍，隔 1 分钟再试」；真额度耗尽才提示等重置\n· 生图失败的原始报错会在本地留一份日志，出问题能直接看原文\n\n【改进：图标库收藏】\n· 收藏满 200 时拦住并提示先删，不再悄悄把最早那张替换掉\n\n安装：解压覆盖到 Photoshop 的 Plug-ins 目录（Windows 默认 C:\\Program Files\\Adobe\\Adobe Photoshop 2026\\Plug-ins\\），重启 Photoshop 生效。\n本次发布为 Windows 包；macOS 版随后单独发布，Mac 端会继续停在 2.0.1，不会误装到这一份。",
-  "platform": "win"
+  "builds": {
+    "win": {
+      "version": "2.0.3",
+      "platform": "win",
+      "size": 3408705,
+      "sha256": "dbaac541171e35ca11d8ca4d2ddcab7236a274be3381f18ea44e89856c7dae0c",
+      "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.3-win.zip",
+      "urls": [
+        "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.3-win.zip",
+        "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.0.3-win.zip"
+      ]
+    },
+    "mac": {
+      "version": "2.0.3",
+      "platform": "mac",
+      "size": 3400285,
+      "sha256": "62fb8b0d1d357548ca1cd1fce8acd78ba1bddb20cc60dd836160fa54c7a9af7b",
+      "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.3-mac.zip",
+      "urls": [
+        "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.3-mac.zip",
+        "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.0.3-mac.zip"
+      ]
+    }
+  }
 }
