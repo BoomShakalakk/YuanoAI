@@ -1,27 +1,27 @@
 {
+  "notes": "袁宇宙AI 2.0.1\n\n对比基线：v2.0.0 → v2.0.1\n\n【修：在线更新“提示完成、重启还是旧版”】\n· 装完会核对 Photoshop 是否真的会加载到新版面板，对不上就报失败并把面板退回上一版，不会再出现“说更新完成了、重启还是老界面”\n· 电脑里如果还留着本插件的旧副本（以前手动装过、或者换过文件夹），升级时会顺手把它也换成新版：目录名不变、文件夹不会消失，两份始终同版本 —— 两份版本不同正是“更新了没生效”的常见原因\n· Mac 上点「在线更新」以前不生效：包下载完、Photoshop 重启后版本还是旧的；现在两端都能正常更新\n· Mac 上点「一键修复」找不到 Photoshop：现在会自己到 /Applications 里找；助手没启动时也能把助手拉起来\n· Mac 面板偶尔连不上助手：以前按 Windows 的目录去找，现在按系统各走各的路径\n· 覆盖安装后价目表的「预计积分」变回「—」：现在价目表存在工作目录里，升级不丢；文件名也不再带账号 ID\n· 「关于」页版本号少显示一段（2.0 而不是 2.0.0）：现在完整显示三段\n\n【新增：升级出问题留一份诊断】\n· 每次升级都会在「文档 / SmartEdit-Work / 诊断」留一份纯文本 诊断-<版本>-<时间>.txt，成功也写，保留最近 5 份\n· 里面有这次升级的结果、装到哪个目录、插件登记情况、面板目录清单和完整升级日志\n· 升级没成功时面板只会写「更新没完成」，把这份 txt 发回给开发者就能直接定位，不用自己去翻安装目录\n\n【改进】\n· 包内「使用说明.txt」重写：安装、升级（在线/手动）、面板功能、包里的维护脚本（可选）、工作目录、账号，并写明“升级没成功看诊断文件”；Win 与 Mac 各一份\n· 两平台同号发布，各取各的包，不会装到对方那份\n\n安装：解压覆盖到 Photoshop 的 Plug-ins 目录，重启 Photoshop 生效。\nWindows 默认 C:\\Program Files\\Adobe\\Adobe Photoshop 2026\\Plug-ins\\，macOS 默认 /Applications/Adobe Photoshop 2026/Plug-ins/。",
+  "version": "2.0.1",
+  "pubDate": "2026-12-22 10:13",
   "builds": {
-    "win": {
-      "sha256": "6bfde7f6328523667abbd86899df216d44c3d22585ba5342d4dcf6073a1fc560",
-      "urls": [
-        "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.1-win.zip",
-        "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.0.1-win.zip"
-      ],
-      "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.1-win.zip",
-      "size": 3396195,
-      "platform": "win"
-    },
     "mac": {
-      "sha256": "dd75ccda97124105be1be91fd911bbf3faf92048510ba07bb970365d3f3b9e2c",
+      "size": 3398187,
+      "sha256": "b556397f579cdf2bbd38509ff53c0f5b6d213fefdd55cd82963c55e48b53f402",
+      "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.1-mac.zip",
       "urls": [
         "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.1-mac.zip",
         "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.0.1-mac.zip"
       ],
-      "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.1-mac.zip",
-      "size": 3397015,
       "platform": "mac"
+    },
+    "win": {
+      "size": 3397367,
+      "sha256": "19779cd51264ace1c39a28295bb9a4fe8d311e0953a4ec2f34655c52b0e19404",
+      "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.1-win.zip",
+      "urls": [
+        "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.1-win.zip",
+        "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.0.1-win.zip"
+      ],
+      "platform": "win"
     }
-  },
-  "version": "2.0.1",
-  "pubDate": "2026-12-22 10:10",
-  "notes": "袁宇宙AI 2.0.1\n\n对比基线：v2.0.0 → v2.0.1\n\n【修：在线更新“提示完成、重启还是旧版”】\n· 装完会核对 Photoshop 是否真的会加载到新版面板，对不上就报失败并把面板退回上一版，不会再出现“说更新完成了、重启还是老界面”\n· 电脑里如果还留着本插件的旧副本（以前手动装过、或者换过文件夹），升级时会顺手把它也换成新版：目录名不变、文件夹不会消失，两份始终同版本 —— 两份版本不同正是“更新了没生效”的常见原因\n· Mac 上点「在线更新」以前不生效：包下载完、Photoshop 重启后版本还是旧的；现在两端都能正常更新\n· Mac 上点「一键修复」找不到 Photoshop：现在会自己到 /Applications 里找；助手没启动时也能把助手拉起来\n· Mac 面板偶尔连不上助手：以前按 Windows 的目录去找，现在按系统各走各的路径\n· 覆盖安装后价目表的「预计积分」变回「—」：现在价目表存在工作目录里，升级不丢；文件名也不再带账号 ID\n· 「关于」页版本号少显示一段（2.0 而不是 2.0.0）：现在完整显示三段\n\n【新增：升级出问题留一份诊断】\n· 每次升级都会在「文档 / SmartEdit-Work / 诊断」留一份纯文本 诊断-<版本>-<时间>.txt，成功也写，保留最近 5 份\n· 里面有这次升级的结果、装到哪个目录、插件登记情况、面板目录清单和完整升级日志\n· 升级没成功时面板只会写「更新没完成」，把这份 txt 发回给开发者就能直接定位，不用自己去翻安装目录\n\n【改进】\n· 包内「使用说明.txt」重写：安装、升级（在线/手动）、面板功能、包里的维护脚本（可选）、工作目录、账号，并写明“升级没成功看诊断文件”；Win 与 Mac 各一份\n· 两平台同号发布，各取各的包，不会装到对方那份\n\n安装：解压覆盖到 Photoshop 的 Plug-ins 目录，重启 Photoshop 生效。\nWindows 默认 C:\\Program Files\\Adobe\\Adobe Photoshop 2026\\Plug-ins\\，macOS 默认 /Applications/Adobe Photoshop 2026/Plug-ins/。"
+  }
 }
