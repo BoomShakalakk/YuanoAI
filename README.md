@@ -4,7 +4,9 @@
 
 **不用 API Key、不用另开接口计费。** 插件走的是官方客户端那条线（即梦的画布 CLI + Codex CLI），你在面板里扫码登录自己的即梦账号、登录 ChatGPT，花的就是你账号里本来就有的积分和订阅额度 —— 不按 token 另算钱，也不需要去申请任何开发者密钥。
 
-**当前版本：2.0.1**（2026-12-22）· [下载](https://github.com/BoomShakalakk/YuanoAI/releases/latest) · [更新说明](https://github.com/BoomShakalakk/YuanoAI/releases)
+**[下载最新版](https://github.com/BoomShakalakk/YuanoAI/releases/latest)** · **[全部版本与更新说明](https://github.com/BoomShakalakk/YuanoAI/releases)**
+
+当前是哪个版本、什么时候发的、每一版改了什么，一律以 Releases 为准，README 里不写死版本号 —— 免得读到过期的数字。面板「关于」页底部那条也能直接检查更新。
 
 ---
 
