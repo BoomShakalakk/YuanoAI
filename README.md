@@ -120,10 +120,9 @@
 Windows 和 macOS 的步骤完全一样，只差第 2 步的 `Plug-ins` 默认位置。
 
 1. 从 [Releases](https://github.com/BoomShakalakk/YuanoAI/releases/latest) 下载对应平台的包：Windows 是 `yuanyuzhou-ai-<版本>-win.zip`，macOS 是 `yuanyuzhou-ai-<版本>-mac.zip`
-2. 解压得到整个文件夹（`袁宇宙AI-Win` / `袁宇宙AI-Mac`），放进去 Photoshop 的 `Plug-ins` 目录
-   - Windows 默认：`C:\Program Files\Adobe\Adobe Photoshop 2026\Plug-ins\`
-   - macOS 默认：`/Applications/Adobe Photoshop 2026/Plug-ins/`
-   - 装在别的年份或别的盘，就换成对应 `Adobe Photoshop <年份>` 下的 `Plug-ins`
+2. 解压得到整个文件夹（`袁宇宙AI-Win` / `袁宇宙AI-Mac`），放在一个固定位置并保留（如「文档」），然后运行里面的安装脚本：
+- macOS：双击「一键安装.command」
+- Windows：双击「一键安装.cmd」
 3. 重启 Photoshop，在「增效工具 / 插件」里打开「袁宇宙AI」
 4. 首次打开面板会自动建好工作目录并拉起助手；扫码登录即梦，ChatGPT 那条线需要本机装好并登录 Codex CLI
 
