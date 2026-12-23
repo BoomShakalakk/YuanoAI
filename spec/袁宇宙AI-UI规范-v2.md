@@ -3,7 +3,7 @@
 > 适用：Photoshop UXP 面板插件（pluginId `com.localstudio.smartedit`）
 > 状态：**已定稿，按此执行**。v1 中与本文件冲突的条目以本文件为准。
 > 变更基准：v1（色彩/字号/基础圆角/按钮尺寸）+ v2 新增（胶囊圆角规则、状态标签、滑块、拖拽动效、缩略图规格）
-> 最新版本：**v2.70**（新增 §99「信息行右侧尺寸位」：放的是**当前作用区域的尺寸**——扩图页框选后变 `选区 W × H px`、没框选是 `画布 W × H px`，左侧状态行不再重复同一个数字；抠图页同一语义，切图/瘦身固定画布）
+> 最新版本：**v2.76**（**新增 §7.8 开关组件规范**：轨道 50×22 / 白旋钮 30×18 / 四周留边 2，圆角与白块坐标全部用内联 SVG 画 —— 禁 CSS border-radius、禁 CSS top/left；几何比例照参考图 211×92 等比缩放；设置页组间距回归规范 26；关于页页尾三入口距更新条 80；使用说明改为面板内浮层；浮层底色必须用 `--bg-page`，`--bg` 不存在）
 
 ---
 
@@ -431,6 +431,88 @@
 **验收**：展开态 6 条行高必须都是 32、图标位 24×24、名称 13px、「插入」11px；**空框与有字两种状态下，四颗按钮必须都是 w=48、x 间距恰为 48、字号 13px**（截图量 `getBoundingClientRect`，有一条不等就不通过）；空框时「预设」必须可见可点、其余三颗置灰不可点；`#mentions` 的 150 上限保持原值。
 
 ---
+### 7.8 开关（iOS 胶囊开关，v2.76 定稿，硬规则）
+
+**用途**：设置页里的布尔项（当前唯一实例：设置 → 置入图层 → 置入图层色标）。只用于开关语义，不用于多选；不做成分段控件（分段控件见 §7.6）。
+
+**几何（单位 px，全部为偶数）**
+
+| 元素 | 关态 | 开态 | 说明 |
+| --- | --- | --- | --- |
+| 轨道 | 50 × 22，`rx/ry 11` | 同左 | 宽高比 2.27，按参考图 211×92（2.29）等比缩放 |
+| 白旋钮 | `x=2, y=2`，30 × 18，`rx/ry 9` | `x=18, y=2` | 占轨宽 60%、占轨高 82%，宽高比 1.67 |
+| 留边 | 上 2 / 下 2 / 左 2 / 右 2 | 同左 | 四周一律 2，不允许 3 或 4 |
+
+1.5 倍屏（Windows 150% 缩放）下应正好是：轨道 **75 × 33**、白块 **45 × 27**、留边 **3** —— 必须全是整数像素。
+
+**颜色**
+
+- 轨道关态 `rgba(255,255,255,.16)`，悬停 `rgba(255,255,255,.24)`
+- 轨道开态 `var(--accent)`（#005AAA），悬停 `var(--accent-hover)`
+- 白旋钮纯白 `#FFFFFF`，无描边、无投影、无渐变
+
+**实现（硬规则，结构必须照抄）**
+
+1. **圆角只能靠 SVG 的 `rect rx/ry` 画，禁止用 CSS `border-radius`**：UXP（Skia）渲染 10~15px 圆角时把圆弧压成几段折线，实机两端出现硬棱、观感像被削成尖角；而 Chrome/Edge 渲染同一段 CSS 是平滑圆弧，所以「效果图与实机不一致」会反复出现，且调尺寸、比例、圆角数值永远调不好。
+2. **白块的位置与尺寸必须写进同一个 SVG 的 `viewBox` 内部坐标，禁止用 CSS `top/left` 定位**：UXP 在 1.5 倍 DPR 下把 `top:2` 取整成 3、把 22 高算成 21.33，实测白块上留 4、下留 3，观感就是「下方被裁切」。
+3. 开/关各一份 SVG（各自的轨道 + 白块），靠 `display` 切换；两份 svg 都绝对定位在容器 `0,0`，尺寸与 viewBox 完全一致，保证两态不位移。
+4. 颜色一律走父级 `color` → `fill="currentColor"`，hover 只改 `color`，不要逐个改 `fill`。
+
+```html
+<div class="switch" role="switch" tabindex="0" aria-checked="true" aria-label="置入图层色标">
+  <svg class="swSvg swOn" viewBox="0 0 50 22" width="50" height="22" preserveAspectRatio="none">
+    <rect x="0" y="0" width="50" height="22" rx="11" ry="11" fill="currentColor"/>
+    <rect x="18" y="2" width="30" height="18" rx="9" ry="9" fill="#FFFFFF"/>
+  </svg>
+  <svg class="swSvg swOff" viewBox="0 0 50 22" width="50" height="22" preserveAspectRatio="none">
+    <rect x="0" y="0" width="50" height="22" rx="11" ry="11" fill="currentColor"/>
+    <rect x="2" y="2" width="30" height="18" rx="9" ry="9" fill="#FFFFFF"/>
+  </svg>
+</div>
+```
+
+```css
+.switch { position: relative; display: block; width: 50px; height: 22px; flex: 0 0 50px;
+  color: rgba(255,255,255,.16); cursor: pointer; }
+.switch > .swSvg { position: absolute; left: 0; top: 0; display: block; width: 50px; height: 22px; }
+.switch > .swOn { display: none; }
+.switch[aria-checked="true"] { color: var(--accent); }
+.switch[aria-checked="true"] > .swOn { display: block; }
+.switch[aria-checked="true"] > .swOff { display: none; }
+.switch:hover { color: rgba(255,255,255,.24); }
+.switch[aria-checked="true"]:hover { color: var(--accent-hover); }
+```
+
+**行内摆放**
+
+- 一行 = `.swRow`：`display:flex; align-items:center; justify-content:space-between; height:26px`；左标签 `.swLabel` 13px / `line-height:26px` / `var(--text)`，开关靠右 `flex:0 0 50px`，不参与压缩。
+- 开关在 26px 行内垂直居中（上下各溢出 2px 属正常），**行不许加 `overflow:hidden`**，否则会裁掉轨道上下 1px。
+- 开关右边缘与卡片内边距对齐，不加额外 margin；同一张卡片里多个开关，左边缘必须同一条竖线对齐。
+
+**状态与交互**
+
+- 状态只由 `aria-checked="true|false"` 表达，不许另写 class 双份状态。
+- 点击、`Enter`、`Space` 都能切换；点击热区就是 50×22 的轨道本身。
+- **不加过渡动画**（UXP 上 `transition` 易掉帧），切换即时生效。
+
+**禁止项**
+
+- ❌ CSS `border-radius` 画轨道或旋钮
+- ❌ 用 CSS `top/left` 定位白块
+- ❌ 任何小数尺寸（`top:1.5px`、`height:21.5px`）
+- ❌ 白块做成扁长条或正圆（宽高比须在 1.5~1.7）；也不许把白块做成占满轨道高
+- ❌ 描边、投影、渐变、内阴影、外发光
+- ❌ 用 §7.6 分段控件替代开关
+- ❌ 一档之外的尺寸（44×20 / 60×26 都是历史版本，不再使用）
+
+**验收（1.5 倍屏截图逐像素量，四条全过才算通过）**
+
+1. 轨道 = 75 × 33（±1）
+2. 白块 = 45 × 27（±1）
+3. 上留边 = 下留边 = 右留边 = 3px，三者必须相等
+4. 轨道两端、白块两端都是平滑半圆，没有直线段过渡、没有硬棱
+
+---
 
 ## 8. 页面结构
 
@@ -530,6 +612,7 @@ UXP 面板两平台共用同一渲染内核，**色值、圆角、描边、投�
 
 | 版本 | 变更 |
 |---|---|
+| v2.71 | 2.1.4：**关于页页尾改成三枚入口（方案 B）+ 清理功能做实**。<br>① **页尾行**：`#aboutLinks` 一行三枚 `.aboutLink` = 使用说明 / 反馈问题 / GitHub，字 12 / `--text-3`、悬停到 `--text-2`、条高 22、整行 `margin-top:40`（与「检查更新」条的距离沿用 2.1.3 的 40）。**条间距只写 `margin-left:24`，不许用 flex `gap`**（UXP 不算 gap，写等于 0）。<br>② **图标**：16×16 三枚**全部内联实心（填充）SVG**、`fill="currentColor"`——默认就是实心，不是线性；问号/铃铛矢量由设计师 `icon.ai` 抽出（PyMuPDF 读 `get_drawings()`，按连续性拼子路径，**正方形 viewBox 居中**防拉伸：问号 `902.82 519.99 40.39 40.39`、铃铛 `979.01 520.74 39.76 39.76`），GitHub 用 `github-lit.svg` 的单条 path（`0 0 24 24`）。**不再依赖海尔 1.4MB 矢量库**（`paintAboutIcons()` 已删）。悬停与 GitHub 同一套逻辑：**只换色不换图**，图标跟字一起 `--text-3` → `--text-2`。图标与字间距：前两枚 8、GitHub 10。<br>③ **设置页清理**：`立即清理` → **`全部清理`**（不看保留天数、一次清空所有改图记录，仍两步确认，过 20 条时报进度）；「保留 7 天 / 30 天 / 不清理」从"只决定手动清理的口径"改成**真的自动清理**——面板把天数写进工作目录 `keep.json`，助手每 30 分钟删掉超期且 `status=done/error` 的记录（在跑 / 没跑完 / 读不到时间的不动）。 |
 | v2.70 | 1.418w：**新增 §99「信息行右侧尺寸位放的是『当前作用区域的尺寸』」**。起因：扩图页框选后，右侧一直只报画布尺寸，用户没法判断这块值不值得上 4K。改为：**框选了 → `选区 W × H px`，没框选 → `画布 W × H px`**；左侧状态行只留动作引导（「已框选 · 点「开始扩图」只补这块」），**不重复同一个尺寸数字**。抠图页本来就是这套语义（跟着选区/整层模式变），切图页与瘦身页是整幅操作，固定 `画布 W × H px`。**首版只挂 PS 的选区通知，真机上框选后纹丝不动**（面板没聚焦时 UXP 不派发 `onSelectionChange`）——改为面板自己 700ms 读一次，读法必须是轻量 `batchPlay` 取矩形，不能用 `imaging.getSelection`（会按选区尺寸分配几十 MB 像素）。包 3388771 B / `panel.js D0495126` + `photoshop-io.js 39CD39E0`，三处装机哈希一致 |
 | v2.69 | 1.418p~v：**文件瘦身页新增「覆盖原档 / 创建副本」落盘分档，并把 UXP 保存链路一次性钉死**（新增 §97、§98）。UI 侧：分档收在「保存」卡里（`.specCard` + `specCardHead`，与切图页「输出」卡里的落点分档同一套 `.segment`/`.segItem`），放在「清理冗余数据」卡下方、预估卡上方，三项间距同为 10；两档默认「创建副本」，选择存 `localStorage`（`smartedit.slim.save.v1`），与切图页落点分档同一写法（事件走 `.segItem` 的 `closest`）。引擎侧：落盘放在收尾模态最后一步（所有瘦身动作之后）。**踩了 5 轮才通，坑全在 §97**：① `lfs.getEntryWithUrl` 只认 `file:///C:/...`，直接给 `C:\...` 抛错；② batchPlay `save` 的 `in._path` 给 native 路径报 `invalid file token used`，给 `createSessionToken` 的令牌则弹「存储为」——两条都不通；③ `doc.saveAs` 在真机上报 `is not a function`，因为它是**对象**，方法是 `doc.saveAs.psd/psb/png/jpg`；④ 诊断日志写 `Documents` 下被静默拒，必须写 `lfs.getDataFolder()`；⑤ UXP External 里 1.413~1.417 五个旧版本目录并存，PS 抢加载旧代码，「改了没反应」全是这个。最终 `doc.saveAs.psd(entry,{embedColorProfile:true,maximizeCompatibility:false},true)` 静默出副本、`doc.save()` 覆盖原档，全程无弹窗。包 3387338 B / `panel.js/41D76C40`，三处哈希一致；瘦身页信息行恢复成「画布 W × H px」（排障用的「模块 1.418x」只留在 `SLIM_BUILD` 常量里，不上界面） |
 | v2.68 | 1.418o：**新增 §5.1「卡片 → 信息行 → 主按钮的竖向节奏」**（硬规则）。起因：用户同屏对比四页截图，扩图页信息行与卡片的间距明显比别人大。逐页像素实测，八页的「卡底 → 信息行 → 主按钮」原本是 5 套数字：改图 8+12=20、修复 16+12=28、抠图 10+12=22、切图 12+12=24（唯一达标）、瘦身 10+12、扩图 8+12（**折叠卡被 `setDisclosure` 的内联 `margin-bottom:8` 又压过样式表，改成 0 也没生效**）、图标三页 12+8（按钮自己带 8，反而最紧）。统一为「卡底 12 / 信息行 12 / 主按钮 `margin-top:0`」，实现要点写进条款：① `.statusRow{margin:12px 0}` 是唯一间距来源；② 紧邻状态行的卡片下边距归 0（`#settingsCard`、`#repairDetailBlock` 16→0、`.cutoutShotCard`、`#slimPage .specCard`、`#expandPromptCard`、图标三页 `.specCard`），因为 flex 列不合并外边距会相加；③ 折叠卡必须 `margin:0 !important` 压内联；④ 主按钮间距全部清零（`#sliceStart`、`#slimStart`、`#iconPlace`/`#iconPaste`/`#iconHaierPlace` 原 8）。同时把切图页、文件瘦身页的信息行从页面顶部挪到主按钮上方，与其余六页一致。包 3382855 B / `panel.css/0FCADF43`，三处装机哈希一致 |
@@ -822,4 +905,6 @@ UXP 面板两平台共用同一渲染内核，**色值、圆角、描边、投�
     - **左侧状态行不再重复同一个数字**：有尺寸位了，左边只写动作引导（「已框选 · 点「开始扩图」只补这块」），一行里出现两遍同样的 `1024 × 768` 是错的。
     - **尺寸必须自己轮询，不能只等 PS 的选区通知**（1.418x 实测）：`onSelectionChange` 在面板没聚焦时不派发，用户框完选区、面板纹丝不动 —— 1.418i 提交时已经吃过一次同样的亏。做法：扩图页 700ms 一次自己读，只在「页内 + `!document.hidden` + 没在跑任务」时执行，key 没变不重画，每 4 拍强制重画一次兜住换文档。
     - **轮询读选区必须轻量**：用 `batchPlay({_obj:"get", _target:[{_property:"selection"}]})` 只取矩形描述（`selectionBoxLight`）；**绝不要**拿 `imaging.getSelection` 去轮询 —— 它按选区尺寸分配整块像素缓冲（4000×4000 约 60MB），半秒一次能把面板拖死。单位只认 `pixelsUnit`/`#Pxl`，标尺被改成 cm/inch 时返回 undefined，降级成低频重读，**宁可显示旧值也不显示换算错的数字**。
-
+| v2.73 | 2.1.5 返修（**覆盖 v2.72 第 ①⑤ 条**）：<br>① **开关几何照 iOS 参考图重做**：`.switch` **64 × 26 / 圆角 13**，旋钮 **29 × 22 / 圆角 11**，`top:2`、关 `left:2` / 开 `left:33`、四周留边**一律 2 且必须是整数**、`overflow:hidden`、无 `transition`；比例与用户终版参考逐项对齐（参考实测：轨 2.48、白块占轨宽 46%、轨高 88%、白块宽高比 1.32 → 实现 2.46 / 45.3% / 84.6% / 1.32）；白块必须**圆润**（宽高比 ≤1.35），不许做成扁长条。**UXP 会把小数 px 取整**：曾写 `top:1.5px` 被渲染成 2，白块底部只剩 1，实机看着往下沉 —— 开关几何禁用小数。<br>② **设置页组间距回到规范原值**：删掉 2.72 里 `#settingsPage` 的 32 override —— 卡片 `.specCard{margin-bottom:10}` + 组标题 `.specGroupTitle:not(:first-of-type){margin-top:16}`，组间距恒为 26；新增分组直接接在「模型账号」后面，**不许再给整页加统一 override**。<br>③ **关于页页尾**：`#aboutLinks` 与「检查更新」条距离 40 → **80**（`margin-top:80`，「增加一倍」就是这个值），`margin-bottom:40` 保留，其余不动。<br>④ **使用说明改成面板内浮层**：`shell.openPath` 在 UXP 里打不开 `.txt`（四处文件都在、都能读，点了就是没反应）—— 改为 `#guidePanel` 整页浮层：头 44px（标题 13/600 +「关闭」`.panelButton`）+ 正文 12/19 / padding 12 / `word-break:break-all`；正文由打包脚本从 `使用说明.txt` 生成 `panel/guide-text.js`（`window.GUIDE_TEXT`），**不再依赖外部程序**。头身都用 `position:absolute` 定宽（flex 在 UXP 会被内容撑开 → 长行不折行、右侧被裁）。<br>⑤ **CSS 交付前必须数括号**：`{`/`}` 与 `/*`/`*/` 两两相等再打包 —— 曾因重复一行 `/* ===== 1.418 智能扩图 =====` 让第 2946 行之后**所有 CSS 被当注释吞掉**，浮层与关于页间距全部静默失效（改了等于没改）。 |
+| v2.75 | 2.1.5 返修（**覆盖 v2.73 的开关几何，尺寸与圆角实现方式都变**）：<br>① **小尺寸圆角必须用内联 SVG rect 的 rx 画，不能用 CSS border-radius** —— UXP（Skia）渲染 10~15px 圆角时把圆弧压成几段折线，实机两端出现硬棱、观感像“被削成尖角”；Chrome/Edge 渲染同一段 CSS 却是平滑圆弧，所以“效果图与实机不一致”会反复出现，靠调尺寸、比例、圆角数值**永远调不好**（本项在 50×22 → 58×26 → 64×26 之间白改 5 轮）。轨道 svg viewBox 0 0 50 22 + rect 50×22 rx/ry 11 fill currentColor；**圆角只能靠 SVG**；白块的 x/y/尺寸必须写进同一个 viewBox 内部（svg viewBox 0 0 50 22，白块 rect x=18/2、y=2、30×18、rx/ry 9、fill #FFFFFF），开/关各一份 SVG 靠 display 切换 —— **不要再用 CSS top/left 定位白块**，均带 preserveAspectRatio=none；CSS 只负责定位与尺寸，颜色靠父级 color → fill:currentColor，hover 只改 color。凡 20~30px 的小圆角元素（开关、状态胶囊、色块、小卡片角）同此办理。<br>② **开关几何照用户参考图等比缩放**：参考图轨道 211×92（宽高比 2.29）、白块 125×80（占轨宽 59%、占轨高 87%、宽高比 1.56、留边约 2.8%）；实现为 .switch **50 × 22 / rx 11**（2.27）、旋钮 **30 × 18 / rx 9**（占轨宽 60%、占轨高 82%、1.67）、白块 y=2、关 x=2 / 开 x=18（坐标在 SVG 内部，不受 CSS 取整影响）、留边一律 2、**几何全偶数**：1.5 倍屏下 = 75×33 / 45×27 / 留边 3，全为整数像素（UXP 会把小数 px 取整，top:1.5 实测渲染成 2/1，白块看着下沉）。<br>③ 其余沿用 v2.73 第 ②③④⑤ 条（组间距 26 不加整页 override、#aboutLinks 距更新条 80、使用说明走 #guidePanel 浮层、CSS 交付前数 {} 与注释标记）。 |
+| v2.76 | 2.1.5 开关组件进规范：新增 **§7.8 开关（iOS 胶囊开关）** —— 几何 50×22 / 白块 30×18 / 留边 2 / rx 11·9（1.5 倍屏 = 75×33 / 45×27 / 留边 3，全整数）；颜色关 白16%·开 `--accent`·悬停 24%/`--accent-hover`；硬规则：**圆角只能用 SVG `rect rx/ry`**、**白块坐标必须写进同一 viewBox 内部**（禁 CSS `top/left`）、开/关各一份 SVG 靠 `display` 切换、颜色走 `color`→`fill:currentColor`；行内 `.swRow` 26 行高、禁 `overflow:hidden`；禁小数、禁描边投影渐变、禁用分段控件替代；验收四条（轨道 75×33 ±1 / 白块 45×27 ±1 / 上=下=右=3 / 两端平滑半圆）。 |
