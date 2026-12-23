@@ -1,7 +1,7 @@
 {
   "version": "2.0.4",
   "pubDate": "2026-12-23 09:24",
-  "notes": "袁宇宙AI 2.0.4\n\n对比基线：v2.0.3 → v2.0.4\n\n【改进：两个平台的安装方法统一了】\n· Windows 和 macOS 现在是同一套：解压到任意固定目录（「文档」、D 盘、桌面都行），双击「一键安装」，重启 Photoshop 即可\n· 不用再放进 Photoshop 的 Plug-ins 目录 —— 放那里会多出一份副本，在线更新还容易被权限挡住。之前说明里那句「解压覆盖到 Plug-ins」已经撤掉，包内的「使用说明」同步改写\n· 「一键安装」只做三件事：登记面板、拉起后台助手、设置随登录启动；重复执行只会覆盖登记，不会装出两份\n\n【新增：终端一条命令安装】\n· Windows（PowerShell）：irm https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.ps1 | iex\n· 会自动取最新版 → 核对大小与 SHA256 → 解压到「文档 / 袁宇宙AI-Win」→ 登记面板 → 拉起助手；取不到地址时自动换源，也可以指定目录（-Dir）或代理（-Proxy）\n· macOS 的安装脚本已随仓库提供，Mac 包补齐后即可用同一条命令\n\n本次先提供 Windows 包；macOS 包补齐后放到同一版本，Mac 端在那之前请继续沿用现有版本。",
+  "notes": "袁宇宙AI 2.0.4\n\n对比基线：v2.0.3 → v2.0.4\n\n【改进：两个平台的安装方法统一了】\n· Windows 和 macOS 现在是同一套：解压到任意固定目录（「文档」、D 盘、桌面都行），双击「一键安装」，重启 Photoshop 即可\n· 不用再放进 Photoshop 的 Plug-ins 目录 —— 放那里会多出一份副本，在线更新还容易被权限挡住。之前说明里那句「解压覆盖到 Plug-ins」已经撤掉，包内的「使用说明」同步改写\n· 「一键安装」只做三件事：登记面板、拉起后台助手、设置随登录启动；重复执行只会覆盖登记，不会装出两份\n\n【修复：已登录却一直显示「未检测」】\n· 登录 ChatGPT 或扫码登录即梦之后，「关于」页的运行环境那一栏可能一直停在「未检测」，要重启助手才恢复\n· 现在组件装好后的几十秒内，版本号会自己出现；Codex 和即梦各判各的，装好哪个就先显示哪个\n\n【新增：终端一条命令安装】\n· Windows（PowerShell）：irm https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.ps1 | iex\n· 会自动取最新版 → 核对大小与 SHA256 → 解压到「文档 / 袁宇宙AI-Win」→ 登记面板 → 拉起助手；取不到地址时自动换源，也可以指定目录（-Dir）或代理（-Proxy）\n· macOS（终端）：curl -fsSL https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.sh | bash\n\n这一版 Windows 和 macOS 的包都已提供。",
   "builds": {
     "win": {
       "version": "2.0.4",
@@ -12,6 +12,17 @@
       "urls": [
         "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.4-win.zip",
         "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.0.4-win.zip"
+      ]
+    },
+    "mac": {
+      "version": "2.0.4",
+      "platform": "mac",
+      "size": 3453408,
+      "sha256": "93bb6a05bb50a76854e74024bb8151e4e13471eefdcf75585c3b7456779f2023",
+      "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.4-mac.zip",
+      "urls": [
+        "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.4-mac.zip",
+        "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.0.4-mac.zip"
       ]
     }
   }
