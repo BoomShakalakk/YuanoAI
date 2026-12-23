@@ -1,29 +1,13 @@
 {
-  "version": "2.0.4",
-  "pubDate": "2026-12-23 09:24",
-  "notes": "袁宇宙AI 2.0.4\n\n对比基线：v2.0.3 → v2.0.4\n\n【改进：两个平台的安装方法统一了】\n· Windows 和 macOS 现在是同一套：解压到任意固定目录（「文档」、D 盘、桌面都行），双击「一键安装」，重启 Photoshop 即可\n· 不用再放进 Photoshop 的 Plug-ins 目录 —— 放那里会多出一份副本，在线更新还容易被权限挡住。之前说明里那句「解压覆盖到 Plug-ins」已经撤掉，包内的「使用说明」同步改写\n· 「一键安装」只做三件事：登记面板、拉起后台助手、设置随登录启动；重复执行只会覆盖登记，不会装出两份\n\n【修复：已登录却一直显示「未检测」】\n· 登录 ChatGPT 或扫码登录即梦之后，「关于」页的运行环境那一栏可能一直停在「未检测」，要重启助手才恢复\n· 现在组件装好后的几十秒内，版本号会自己出现；Codex 和即梦各判各的，装好哪个就先显示哪个\n\n【新增：终端一条命令安装】\n· Windows（PowerShell）：irm https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.ps1 | iex\n· 会自动取最新版 → 核对大小与 SHA256 → 解压到「文档 / 袁宇宙AI-Win」→ 登记面板 → 拉起助手；取不到地址时自动换源，也可以指定目录（-Dir）或代理（-Proxy）\n· macOS（终端）：curl -fsSL https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.sh | bash\n\n这一版 Windows 和 macOS 的包都已提供。",
-  "builds": {
-    "win": {
-      "version": "2.0.4",
-      "platform": "win",
-      "size": 3412312,
-      "sha256": "a5282e135f308f63409e7806a2f9668255ee23efe202cc3a3c851afbc63da5d8",
-      "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.4-win.zip",
-      "urls": [
-        "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.4-win.zip",
-        "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.0.4-win.zip"
-      ]
-    },
-    "mac": {
-      "version": "2.0.4",
-      "platform": "mac",
-      "size": 3453408,
-      "sha256": "93bb6a05bb50a76854e74024bb8151e4e13471eefdcf75585c3b7456779f2023",
-      "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.4-mac.zip",
-      "urls": [
-        "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.0.4-mac.zip",
-        "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.0.4-mac.zip"
-      ]
-    }
-  }
+  "urls": [
+    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.1.6-win.zip",
+    "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.1.6-win.zip"
+  ],
+  "size": 3551436,
+  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.1.6-win.zip",
+  "notes": "袁宇宙AI 2.1.6\n\n对比基线：v2.0.4 → v2.1.6\n\n【关于页页尾新增三个入口】\n· 使用说明：直接打开包内这份说明，安装、升级、各功能怎么用都在里面\n· AI 诊断：一键复制一行命令，粘给任意 AI，它就能读到本机版本、配置和最近的报错，不用你自己描述问题（只读本机信息，不读图片、不上传任何内容）\n· GitHub：打开仓库，看更新、提 Issue\n\n【新增：置入图层色标】\n· 设置 → 置入图层，默认打开。置入结果时顺手给这一层打上 PS 原生色标：改图紫 / 修复蓝 / 扩图绿 / 抠图黄 / Codex 橙，图层面板里一眼分清是谁置入的\n· 只标本次置入的那一层，不动已有图层，也不覆盖你手动改过的颜色\n\n【工作目录：改图记录自动清理】\n· 设置 → 工作目录里的「保留 7 天 / 30 天 / 不清理」现在真生效：助手每 30 分钟删掉超期记录，只删已跑完的\n· 「全部清理」不看天数一键清空，会先让你确认一次\n\n【修：图标库里部分图标比原稿粗一圈】\n· 一类图标显示时被额外加粗了，个别接头处还有黑点、断缝；现在按设计师原稿的笔画还原，并排看粗细一致\n\n安装：解压到任意固定目录（「文档」、D 盘都行），双击「一键安装」，重启 Photoshop 后在「插件」里打开。已有旧版直接覆盖，设置、登录状态、改图记录都保留。",
+  "sha256": "8fc16b23d3349b62711aca3dba79397268e97cd7fa8c2f04389d2fe72a14fbd9",
+  "version": "2.1.6",
+  "platform": "win",
+  "pubDate": "2026-12-23 19:34"
 }
