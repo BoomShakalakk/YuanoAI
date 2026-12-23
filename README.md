@@ -117,7 +117,7 @@
 
 ## 安装
 
-Windows 和 macOS 的步骤完全一样，只差第 2 步的 `Plug-ins` 默认位置。
+Windows 和 macOS 的步骤完全一样，只是安装脚本的扩展名不同。
 
 1. 从 [Releases](https://github.com/BoomShakalakk/YuanoAI/releases/latest) 下载对应平台的包：Windows 是 `yuanyuzhou-ai-<版本>-win.zip`，macOS 是 `yuanyuzhou-ai-<版本>-mac.zip`
 2. 解压得到整个文件夹（`袁宇宙AI-Win` / `袁宇宙AI-Mac`），放在一个固定位置并保留（如「文档」），然后运行里面的安装脚本：
@@ -125,6 +125,26 @@ Windows 和 macOS 的步骤完全一样，只差第 2 步的 `Plug-ins` 默认�
 - Windows：双击「一键安装.cmd」
 3. 重启 Photoshop，在「增效工具 / 插件」里打开「袁宇宙AI」
 4. 首次打开面板会自动建好工作目录并拉起助手；扫码登录即梦，ChatGPT 那条线需要本机装好并登录 Codex CLI
+
+### 用终端装（可选）
+
+不想双击，一条命令就行：自动取最新版、核对大小与 SHA256、解压到默认目录、登记面板、拉起助手。
+
+Windows（PowerShell）：
+
+```powershell
+irm https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.ps1 | iex
+```
+
+macOS（终端）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.sh | bash
+```
+
+默认装到「文档 / 袁宇宙AI-Win」「文档 / 袁宇宙AI-Mac」。换位置：Windows 加 `-Dir "D:\Apps"`（`pwsh -File install.ps1 -Dir "D:\Apps"`），macOS 用 `YJ_DIR=~/Apps bash install.sh`。取 `raw.githubusercontent` 失败时脚本会自己换 jsDelivr，还不行就加代理（Windows `-Proxy http://127.0.0.1:7899`）。前提一样：Node.js 22 或更新版本已装好。
+
+> 装在哪个目录都行 ——「文档」、D 盘、桌面都可以。**不要**放进 Photoshop 的 `Plug-ins` 目录：那里 PS 会直接加载出第二份副本，在线更新还要跟 Program Files 的权限较劲。
 
 **包里的脚本是维护用的，可选**
 
