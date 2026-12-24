@@ -1,6 +1,6 @@
 # 袁宇宙AI · Windows 终端安装
 # 用法（任选其一）：
-#   irm https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/Panghooo/YuanoAI/main/install.ps1 | iex
 #   pwsh -File install.ps1 -Dir "D:\Apps"
 # 做的事：取最新版包 → 核对大小与 SHA256 → 解压到固定目录 → 登记面板 → 拉起后台助手
 # 说明：包放在任何可写位置都行，不要放进 Photoshop 的 Plug-ins 目录。
@@ -12,8 +12,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$RAW = 'https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main'
-$CDN = 'https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main'
+$RAW = 'https://raw.githubusercontent.com/Panghooo/YuanoAI/main'
+$CDN = 'https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main'
 $CURL = Join-Path $env:SystemRoot 'System32\curl.exe'
 if (-not (Test-Path $CURL)) { $CURL = (Get-Command curl.exe -ErrorAction SilentlyContinue).Source }
 
