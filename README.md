@@ -6,7 +6,7 @@
 
 **免费开源，不用 API Key、不另开接口计费。** 扫码登录自己的即梦账号、登录 ChatGPT，花的是账号里本来就有的积分和订阅额度 —— 不按 token 另算钱，也不需要申请任何开发者密钥。
 
-**[下载最新版](https://github.com/BoomShakalakk/YuanoAI/releases/latest)** · **[全部版本与更新说明](https://github.com/BoomShakalakk/YuanoAI/releases)**
+**[下载最新版](https://github.com/Panghooo/YuanoAI/releases/latest)** · **[全部版本与更新说明](https://github.com/Panghooo/YuanoAI/releases)**
 
 > 版本号、发布时间、每版改了什么，一律以 Releases 为准；README 不写死版本号，免得读到过期的数字。面板「关于」页底部那条也能直接检查更新。
 
@@ -145,7 +145,7 @@
 
 Windows 和 macOS 的步骤完全一样，只是安装脚本的扩展名不同。
 
-1. 从 [Releases](https://github.com/BoomShakalakk/YuanoAI/releases/latest) 下载对应平台的包：Windows 是 `yuanyuzhou-ai-<版本>-win.zip`，macOS 是 `yuanyuzhou-ai-<版本>-mac.zip`
+1. 从 [Releases](https://github.com/Panghooo/YuanoAI/releases/latest) 下载对应平台的包：Windows 是 `yuanyuzhou-ai-<版本>-win.zip`，macOS 是 `yuanyuzhou-ai-<版本>-mac.zip`
 2. 解压得到整个文件夹（`袁宇宙AI-Win` / `袁宇宙AI-Mac`），放在一个固定位置并保留（如「文档」），然后运行里面的安装脚本：
    - macOS：双击「一键安装.command」
    - Windows：双击「一键安装.cmd」
@@ -161,13 +161,13 @@ Windows 和 macOS 的步骤完全一样，只是安装脚本的扩展名不同�
 Windows（PowerShell）：
 
 ```powershell
-irm https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/Panghooo/YuanoAI/main/install.ps1 | iex
 ```
 
 macOS（终端）：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Panghooo/YuanoAI/main/install.sh | bash
 ```
 
 默认装到「文档 / 袁宇宙AI-Win」「文档 / 袁宇宙AI-Mac」。换位置：Windows 加 `-Dir "D:\Apps"`（`pwsh -File install.ps1 -Dir "D:\Apps"`），macOS 用 `YJ_DIR=~/Apps bash install.sh`。取 `raw.githubusercontent` 失败时脚本会自己换 jsDelivr，还不行就加代理（Windows `-Proxy http://127.0.0.1:7899`）。前提一样：Node.js 22 或更新版本已装好。
