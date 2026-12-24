@@ -1,13 +1,28 @@
 {
+  "version": "2.2.0",
+  "size": 3571453,
+  "sha256": "e7d08f45a9b2a02a51ce45acc6079b241f17d9ed155acaf9ba8b48f36424d650",
+  "url": "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.0-win.zip",
   "urls": [
-    "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.1.6-win.zip",
-    "https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main/dist/yuanyuzhou-ai-2.1.6-win.zip"
+    "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.0-win.zip",
+    "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.2.0-win.zip"
   ],
-  "size": 3551436,
-  "url": "https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/dist/yuanyuzhou-ai-2.1.6-win.zip",
-  "notes": "袁宇宙AI 2.1.6\n\n对比基线：v2.0.4 → v2.1.6\n\n【关于页页尾新增三个入口】\n· 使用说明：直接打开包内这份说明，安装、升级、各功能怎么用都在里面\n· AI 诊断：一键复制一行命令，粘给任意 AI，它就能读到本机版本、配置和最近的报错，不用你自己描述问题（只读本机信息，不读图片、不上传任何内容）\n· GitHub：打开仓库，看更新、提 Issue\n\n【新增：置入图层色标】\n· 设置 → 置入图层，默认打开。置入结果时顺手给这一层打上 PS 原生色标：改图紫 / 修复蓝 / 扩图绿 / 抠图黄 / Codex 橙，图层面板里一眼分清是谁置入的\n· 只标本次置入的那一层，不动已有图层，也不覆盖你手动改过的颜色\n\n【工作目录：改图记录自动清理】\n· 设置 → 工作目录里的「保留 7 天 / 30 天 / 不清理」现在真生效：助手每 30 分钟删掉超期记录，只删已跑完的\n· 「全部清理」不看天数一键清空，会先让你确认一次\n\n【修：图标库里部分图标比原稿粗一圈】\n· 一类图标显示时被额外加粗了，个别接头处还有黑点、断缝；现在按设计师原稿的笔画还原，并排看粗细一致\n\n安装：解压到任意固定目录（「文档」、D 盘都行），双击「一键安装」，重启 Photoshop 后在「插件」里打开。已有旧版直接覆盖，设置、登录状态、改图记录都保留。",
-  "sha256": "8fc16b23d3349b62711aca3dba79397268e97cd7fa8c2f04389d2fe72a14fbd9",
-  "version": "2.1.6",
+  "notes": "袁宇宙AI 2.2.0\n\n对比基线：v2.1.6 → v2.2.0\n\n【装好就不用再管 CLI 版本】\n· 插件安装或升级完成后，会自动把即梦 CLI 和 Codex CLI 对齐到这一版适配的版本（即梦 1.6.0 / Codex 0.180.0）\n· 已经是对齐版本的不重复下载；之前手动装过旧 CLI 的，这次会被自动带到适配版\n\n【关于页：引擎版本对不对，一眼看出来】\n· 两个引擎只显示版本号，后面跟一颗小黄点\n· 版本比适配版低或高 —— 黄点，悬停提示「版本不匹配」\n· 版本对、但官方又发了新版 —— 黄点，悬停提示「最新 x.y.z」\n· 一切都正常时没有黄点，鼠标移上去能看到当前版本\n\n【扩图页的主按钮也标积分了】\n· 和智能改图共用同一套模型与分辨率设置，换模型就换数字\n· 扩图固定出一张，所以只报单价、不乘张数\n· 画幅没对上、按钮变成「更改比例」时不挂数字 —— 改画布本身不扣分\n\n安装：解压到任意固定目录（「文档」、D 盘都行），双击「一键安装」，重启 Photoshop 后在「插件」里打开。已有旧版直接覆盖，设置、登录状态、改图记录都保留。",
+  "pubDate": "2026-12-24 19:20",
   "platform": "win",
-  "pubDate": "2026-12-23 19:34"
+  "builds": {
+    "win": {
+      "version": "2.2.0",
+      "size": 3571453,
+      "sha256": "e7d08f45a9b2a02a51ce45acc6079b241f17d9ed155acaf9ba8b48f36424d650",
+      "url": "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.0-win.zip",
+      "urls": [
+        "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.0-win.zip",
+        "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.2.0-win.zip"
+      ],
+      "notes": "袁宇宙AI 2.2.0\n\n对比基线：v2.1.6 → v2.2.0\n\n【装好就不用再管 CLI 版本】\n· 插件安装或升级完成后，会自动把即梦 CLI 和 Codex CLI 对齐到这一版适配的版本（即梦 1.6.0 / Codex 0.180.0）\n· 已经是对齐版本的不重复下载；之前手动装过旧 CLI 的，这次会被自动带到适配版\n\n【关于页：引擎版本对不对，一眼看出来】\n· 两个引擎只显示版本号，后面跟一颗小黄点\n· 版本比适配版低或高 —— 黄点，悬停提示「版本不匹配」\n· 版本对、但官方又发了新版 —— 黄点，悬停提示「最新 x.y.z」\n· 一切都正常时没有黄点，鼠标移上去能看到当前版本\n\n【扩图页的主按钮也标积分了】\n· 和智能改图共用同一套模型与分辨率设置，换模型就换数字\n· 扩图固定出一张，所以只报单价、不乘张数\n· 画幅没对上、按钮变成「更改比例」时不挂数字 —— 改画布本身不扣分\n\n安装：解压到任意固定目录（「文档」、D 盘都行），双击「一键安装」，重启 Photoshop 后在「插件」里打开。已有旧版直接覆盖，设置、登录状态、改图记录都保留。",
+      "pubDate": "2026-12-24 19:20",
+      "platform": "win"
+    }
+  }
 }
