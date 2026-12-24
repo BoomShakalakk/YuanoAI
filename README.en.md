@@ -1,0 +1,219 @@
+# YuanoAI · Photoshop Plugin
+
+[中文](README.md) · **English**
+
+Generate, outpaint, cut out, slice, find icons and slim files with Dreamina (Seedream) and ChatGPT right inside a Photoshop panel — no hopping between apps and copy-pasting. Works on Windows and macOS (UXP plugin).
+
+**Free and open source. No API key, no separate metered billing.** You scan a QR code to log into your own Dreamina account and log into ChatGPT, so it spends the credits and subscription quota already sitting in your accounts — nothing is billed per token, and there is no developer key to apply for.
+
+**[Download latest](https://github.com/BoomShakalakk/YuanoAI/releases/latest)** · **[All versions and release notes](https://github.com/BoomShakalakk/YuanoAI/releases)**
+
+> The version number, release date and what changed in each build live in Releases only. The README never hard-codes a version, so you will not read a stale one. The line at the bottom of the panel's About page checks for updates too.
+
+---
+
+## Why there is no API
+
+| | A typical API-based setup | YuanoAI |
+|---|---|---|
+| Credentials | Apply for an API key, add a card | QR code or account login, no key |
+| Billing | Metered per token or per image | Spends the credits in your Dreamina account and your ChatGPT subscription quota |
+| Membership perks | Not carried over | Carried over (e.g. a 0-credit tier included with an annual membership still applies) |
+| What you can use | Only what the public API exposes | The same models and parameters you get in the web app / desktop client |
+
+---
+
+## Features at a glance
+
+| Feature | What it does |
+|---|---|
+| [AI Edit](#ai-edit) | Select a region to change only that region, or change the whole image; up to 5 reference images |
+| [HD Restore](#hd-restore) | Free HD at roughly 2x, HD+ up to 2K / 4K / 8K, five detail-strength levels |
+| [AI Outpaint](#ai-outpaint) | Extend one selected block, or fill all four edges at once across 6 aspect ratios |
+| [AI Cutout](#ai-cutout) | One-click cutout on the current layer or selection, filled back automatically |
+| [Icon Library](#icon-library) | Search three sources and place icons straight onto the canvas, with favourites |
+| [Detail Page Slicing](#detail-page-slicing) | Slice into long detail-page images by guides, fixed height or layer groups |
+| [File Slimming](#file-slimming) | Remove hidden and empty layers, rasterize smart objects, purge redundant data |
+
+---
+
+## AI Edit
+
+<img src="docs/panel-main.png" width="420" alt="AI Edit page: model, size, three background modes and the cost of this run">
+
+**How it works: with a selection it edits only that area, without one it edits the whole image**
+
+1. **Option 1 · Change part of the image**: make a selection with the marquee, lasso or quick selection tool → describe the change in the prompt box (for example "swap in a light wood tabletop") → click Start. The result is blended back along a feathered edge and every pixel outside the selection stays untouched.
+2. **Option 2 · Change the whole image**: make no selection at all, just write a prompt and click Start. The plugin treats the entire canvas as the target.
+
+There is no mode switch to flip — having a selection or not is the only difference. The line above the button shows, live, whether this run is a local selection or the whole canvas, together with the canvas size, so you know exactly how much is about to change before you click.
+
+- Four Dreamina models: 4.7 / 5.0 Lite / 5.0 Pro / 5.5, working on either a selection or the full image
+- 5.5 offers three background modes: auto / keep background / transparent. Transparent output is a bare asset placed at the centre of the canvas — drag it wherever you need it
+- The reference area accepts a canvas selection, a local file or an image from the clipboard (up to 5), and you can reference any of them with @ in the prompt
+- Feathering and a count of 1 to 4 images are supported
+- You can also switch to ChatGPT, which uses your subscription quota
+
+---
+
+## HD Restore
+
+<img src="docs/panel-hd.png" width="420" alt="HD Restore page: four upscale tiers, five detail-strength levels and restore history">
+
+- Four tiers: HD basic upscale (free, roughly 2x), HD+ smart upscale at 2K / 4K / 8K, charged 1 / 2 / 4 credits per image
+- Five detail-strength levels, from Faithful (fills in pixels only) to Rebuild (full re-render); the higher the level, the more it redraws
+- Restores the whole canvas by default, or make a selection first to restore only that area; the result goes straight back onto the canvas
+- Has its own restore history, kept separate from edit and cutout history
+
+---
+
+## AI Outpaint
+
+<img src="docs/panel-expand.png" width="420" alt="AI Outpaint page: aspect ratios, model size and outpaint history">
+
+- Select a block on the canvas to extend only that block, or leave nothing selected and all four edges get filled
+- One-click canvas ratios: original / 1:1 / 3:4 / 9:16 / 4:3 / 16:9
+- Two-step flow: when the canvas does not match the target ratio, the button first asks you to change the ratio, and only the next click starts the outpaint; if the result comes back smaller than the canvas, you are told the scale factor
+- Progress is shown stage by stage (queued / generating / downloading / placing) and can be cancelled at any point
+
+---
+
+## AI Cutout
+
+<img src="docs/panel-cutout.png" width="420" alt="AI Cutout page: one-click cutout for the current layer and cutout history">
+
+- One-click cutout on the current layer or within a selection, filled back automatically when it finishes
+- Charged per image (the example run is 1 credit); the unit price follows your account just like everywhere else
+- Has its own cutout history, separate from edit history, so reviews never mix up
+
+---
+
+## Icon Library
+
+<img src="docs/panel-icons.png" width="420" alt="Icon Library: Haier official, Iconify and iconfont as three sources">
+
+- Three switchable sources: Haier official (1,118 icons), Iconify (200,000+) and iconfont (paste an SVG)
+- Place any result straight onto the canvas, with size and colour following your current settings
+- Favourite icons you use often and reuse them
+
+---
+
+## Detail Page Slicing
+
+<img src="docs/panel-slice.png" width="420" alt="Detail Page Slicing: method, size, output and estimated slice count">
+
+- Three slicing methods: by guides, by fixed height, by layer group
+- Width presets of 750 / 790 / 1080 / 1500, JPG or PNG, adjustable quality
+- Output either straight into a folder or into a new folder named from a prefix
+- Shows the estimated slice count before it starts
+
+---
+
+## File Slimming
+
+<img src="docs/panel-slim.png" width="420" alt="File Slimming: remove hidden layers, remove empty layers, rasterize smart objects, purge redundant data">
+
+- Remove hidden layers / remove empty layers / rasterize smart objects / purge redundant data, with a per-item count of how many it would hit
+- Save by overwriting the original or creating a copy, and the last choice is remembered
+
+---
+
+## Other
+
+- Cards under More Features can be dragged into the order you want
+- The line at the bottom of the About page is the update entry point: it reads "new version x.x.x · update now" when one exists, and "check for updates" otherwise
+
+---
+
+## Credits and quota
+
+### How much this run costs
+
+Each model tier shows directly how many credits the run will cost (unit price × image count). On submit the figure is checked against the server-side quote, and if the quote is higher it stops before spending anything rather than charging first and explaining later.
+
+Those unit prices are obtained by asking Dreamina for a quote: the plugin creates a scratch canvas named 「袁宇宙AI 报价缓存」 in your Dreamina account, submits a quote request for each tier (without running anything, spending credits or producing an image) and uses the replies only to fill in the ✦ number on the button. You can delete that canvas in Dreamina whenever you like; it is recreated the next time a price is missing.
+
+### Account quota
+
+<img src="docs/panel-accounts.png" width="420" alt="Settings page: Dreamina credit pools and ChatGPT subscription quota">
+
+The Settings page lists the two accounts separately: Dreamina as two pools ("9 today + 493 expiring 2027-01-11") and ChatGPT as "96% of the 5-hour window / 77% weekly". There is no API key here and no billing page — everything spent comes out of what your accounts already have.
+
+---
+
+## Install
+
+Windows and macOS follow the exact same steps; only the installer's file extension differs.
+
+1. Download the package for your platform from [Releases](https://github.com/BoomShakalakk/YuanoAI/releases/latest): `yuanyuzhou-ai-<version>-win.zip` for Windows, `yuanyuzhou-ai-<version>-mac.zip` for macOS
+2. Unzip it to get the whole folder (`袁宇宙AI-Win` / `袁宇宙AI-Mac`), keep it in a fixed location (Documents is fine) and run the installer inside it:
+   - macOS: double-click 「一键安装.command」
+   - Windows: double-click 「一键安装.cmd」
+3. Restart Photoshop and open 「袁宇宙AI」 under Plugins
+4. On first open the panel creates the working folder and starts the helper by itself; scan the QR code to log into Dreamina, and for the ChatGPT side make sure the Codex CLI is installed and logged in on this machine
+
+> Any folder works — Documents, another drive, the desktop. **Do not** put it inside Photoshop's `Plug-ins` folder: Photoshop will load a second copy straight from there, and online updates then have to fight Program Files permissions.
+
+### Install from the terminal (optional)
+
+If you would rather not double-click anything, one command does it all: fetch the latest build, verify size and SHA256, unzip to the default location, register the panel and start the helper.
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.ps1 | iex
+```
+
+macOS (Terminal):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.sh | bash
+```
+
+Both default to `Documents/袁宇宙AI-Win` and `Documents/袁宇宙AI-Mac`. To change the location, add `-Dir "D:\Apps"` on Windows (`pwsh -File install.ps1 -Dir "D:\Apps"`) or use `YJ_DIR=~/Apps bash install.sh` on macOS. If `raw.githubusercontent` is unreachable the script falls back to jsDelivr by itself, and you can add a proxy if that still fails (Windows `-Proxy http://127.0.0.1:7899`). Same prerequisite either way: Node.js 22 or newer.
+
+---
+
+## Upgrade
+
+- **Manual swap**: unzip over the same folder (do not rename it and do not keep two copies side by side), then fully quit and reopen Photoshop.
+- **Check online**: click the line at the bottom of the About page and it compares version numbers; a newer build downloads immediately, is verified by both size and SHA256, and is written to disk when you quit Photoshop — you never go looking for a package. If the helper is not running it will first ask you to start it. Windows and macOS each pull their own package from the manifest, so neither ever installs the other's build.
+- **If an upgrade fails**: the panel only says "update did not finish". Every upgrade leaves a plain-text `诊断-<version>-<time>.txt` in `Documents/SmartEdit-Work/诊断` (written on success too) containing the target directory, the actual state of External and PS.json, the install log and the full log of that run. Send that txt back (or `升级.log` in the same folder) and the cause can be located without the user digging through install directories.
+
+---
+
+## Helper and working folder
+
+The panel does not render anything itself. The actual work is done by a local helper (a Node background process) that drives the Dreamina and Codex CLIs. The two talk through a single folder — that folder is the working folder.
+
+### Working folder
+
+- **On first open the panel creates the working folder at `Documents/SmartEdit-Work` and binds to it directly.** No picking a directory by hand and no starting anything from a separate window. The folder is created if missing, and if the helper is not up the panel starts it.
+- To move it: Settings → Working folder → Choose folder. Pick once and it is remembered; the auto-created one will not take over again.
+- The folder holds each job's input images, output images, request parameters and history. Changing folders does not migrate old history, and deleting the folder deletes that history.
+
+### When the helper is not running
+
+The status dot on the panel shows whether it is up. If it genuinely cannot start, the main button turns into a one-click repair: click it and the helper is restarted, with its install directory opened for you (it contains `run.log`).
+
+### Maintenance scripts (optional)
+
+None of the four install steps require touching a script. The package also ships a few double-click entry points that only matter when something goes wrong:
+
+- Windows: `一键安装.cmd` (registers the panel, starts the helper, sets autostart), `启动助手.cmd`, `停止助手.cmd`, `升级.cmd` (run once after a manual swap), `面板修复.wsf`, `卸载.cmd`
+- macOS: the matching `.command` versions (`一键安装.command` / `启动助手.command` / `升级.command` / `面板修复.command` / `卸载.command`, and so on)
+
+If the panel says the helper is not running, first use the repair button inside the panel; if that fails, double-click the start-helper script. To remove the plugin and its autostart entry entirely, double-click the uninstall script. Running the installer twice only re-registers, it will not install a second copy.
+
+---
+
+## Repository layout
+
+```
+dist/        release packages (online updates pull from here, win and mac kept apart)
+spec/        UI design specification (a fresh copy with every release)
+docs/        panel screenshots used in the READMEs
+update.json  update manifest: version, per-platform size / sha256 / download URL, release notes
+README.md    Chinese readme
+README.en.md this file
+```
