@@ -6,7 +6,7 @@ Generate, outpaint, cut out, slice, find icons and slim files with Dreamina (See
 
 **Free and open source. No API key, no separate metered billing.** You scan a QR code to log into your own Dreamina account and log into ChatGPT, so it spends the credits and subscription quota already sitting in your accounts — nothing is billed per token, and there is no developer key to apply for.
 
-**[Download latest](https://github.com/BoomShakalakk/YuanoAI/releases/latest)** · **[All versions and release notes](https://github.com/BoomShakalakk/YuanoAI/releases)**
+**[Download latest](https://github.com/Panghooo/YuanoAI/releases/latest)** · **[All versions and release notes](https://github.com/Panghooo/YuanoAI/releases)**
 
 > The version number, release date and what changed in each build live in Releases only. The README never hard-codes a version, so you will not read a stale one. The line at the bottom of the panel's About page checks for updates too.
 
@@ -145,7 +145,7 @@ The Settings page lists the two accounts separately: Dreamina as two pools ("9 t
 
 Windows and macOS follow the exact same steps; only the installer's file extension differs.
 
-1. Download the package for your platform from [Releases](https://github.com/BoomShakalakk/YuanoAI/releases/latest): `yuanyuzhou-ai-<version>-win.zip` for Windows, `yuanyuzhou-ai-<version>-mac.zip` for macOS
+1. Download the package for your platform from [Releases](https://github.com/Panghooo/YuanoAI/releases/latest): `yuanyuzhou-ai-<version>-win.zip` for Windows, `yuanyuzhou-ai-<version>-mac.zip` for macOS
 2. Unzip it to get the whole folder (`袁宇宙AI-Win` / `袁宇宙AI-Mac`), keep it in a fixed location (Documents is fine) and run the installer inside it:
    - macOS: double-click 「一键安装.command」
    - Windows: double-click 「一键安装.cmd」
@@ -161,13 +161,13 @@ If you would rather not double-click anything, one command does it all: fetch th
 Windows (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/Panghooo/YuanoAI/main/install.ps1 | iex
 ```
 
 macOS (Terminal):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Panghooo/YuanoAI/main/install.sh | bash
 ```
 
 Both default to `Documents/袁宇宙AI-Win` and `Documents/袁宇宙AI-Mac`. To change the location, add `-Dir "D:\Apps"` on Windows (`pwsh -File install.ps1 -Dir "D:\Apps"`) or use `YJ_DIR=~/Apps bash install.sh` on macOS. If `raw.githubusercontent` is unreachable the script falls back to jsDelivr by itself, and you can add a proxy if that still fails (Windows `-Proxy http://127.0.0.1:7899`). Same prerequisite either way: Node.js 22 or newer.
