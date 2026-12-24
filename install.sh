@@ -1,13 +1,13 @@
 #!/bin/bash
 # 袁宇宙AI · macOS 终端安装
 # 用法（任选其一）：
-#   curl -fsSL https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Panghooo/YuanoAI/main/install.sh | bash
 #   bash install.sh          （可加 YJ_DIR=/目标目录 指定解压位置）
 # 做的事：取最新版包 → 核对大小与 SHA256 → 解压到固定目录 → 登记面板 → 拉起后台助手
 set -euo pipefail
 
-RAW="https://raw.githubusercontent.com/BoomShakalakk/YuanoAI/main"
-CDN="https://cdn.jsdelivr.net/gh/BoomShakalakk/YuanoAI@main"
+RAW="https://raw.githubusercontent.com/Panghooo/YuanoAI/main"
+CDN="https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main"
 DIR="${YJ_DIR:-$HOME/Documents/袁宇宙AI-Mac}"
 
 say() { echo "[袁宇宙AI] $*"; }
@@ -31,8 +31,11 @@ say "读取更新清单…"
 fetch update.json "$TMP/update.json" || die "取不到 update.json（检查网络或代理后重试）"
 INFO="$("$NODE" -e '
 const m = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
-const b = (m.builds && m.builds.mac) ? m.builds.mac : m;
-if (m.builds && !m.builds.mac) { console.error("清单里没有 macOS 包"); process.exit(1); }
+const mb = m.builds && m.builds.mac;
+const b = mb || m;
+if (m.builds && !mb) { console.error("清单里没有 macOS 包"); process.exit(1); }
+const p = String(mb ? (mb.platform || "mac") : (m.platform || "mac")).toLowerCase();
+if (p !== "mac") { console.error("清单里没有 macOS 包：" + p + " 版清单不含 macOS 包"); process.exit(1); }
 const u = b.urls || [];
 process.stdout.write([b.version, b.size, b.sha256, u[0] || b.url, u[1] || ""].join(" "));
 ' "$TMP/update.json")" || die "更新清单里没有 macOS 包"
