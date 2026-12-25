@@ -2,8 +2,8 @@
 # 用法（任选其一）：
 #   irm https://raw.githubusercontent.com/Panghooo/YuanoAI/main/install.ps1 | iex
 #   pwsh -File install.ps1 -Dir "D:\Apps"
-# 做的事：取最新版包 → 核对大小与 SHA256 → 解压到固定目录 → 登记面板 → 拉起后台助手
-# 说明：包放在任何可写位置都行，不要放进 Photoshop 的 Plug-ins 目录。
+# 做的事：取最新版包 → 核对大小与 SHA256 → 解压到固定目录 → 把面板装进 Photoshop 的 Plug-ins → 拉起后台助手
+# 说明：包放在任何可写位置都行，不要放到 Photoshop 的 Plug-ins 目录里。
 [CmdletBinding()]
 param(
   [string]$Dir = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) '袁宇宙AI-Win'),
@@ -128,10 +128,18 @@ try {
 
   Push-Location $Dir
   try {
-    & $node install.mjs
-    if ($LASTEXITCODE -ne 0) { Fail "面板登记没完成，原因见 $Dir\安装.log" }
+    $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+    if ($isAdmin) {
+      & $node install.mjs
+      $code = $LASTEXITCODE
+    } else {
+      Say '面板要装进 Photoshop 的 Plug-ins（在 Program Files 下），需要一次管理员确认…'
+      $p2 = Start-Process -FilePath $node -ArgumentList 'install.mjs' -WorkingDirectory $Dir -Verb RunAs -Wait -PassThru -WindowStyle Hidden
+      $code = $p2.ExitCode
+    }
+    if ($code -ne 0) { Fail "面板没装进 Photoshop 的 Plug-ins，原因见 $Dir\安装.log" }
   } finally { Pop-Location }
-  Say '面板已登记'
+  Say '面板已装进 Photoshop 的 Plug-ins'
 
   $wsf = Join-Path $Dir '后台启动.wsf'
   if (Test-Path $wsf) {
