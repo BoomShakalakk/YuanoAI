@@ -3,7 +3,7 @@
 # 用法（任选其一）：
 #   curl -fsSL https://raw.githubusercontent.com/Panghooo/YuanoAI/main/install.sh | bash
 #   bash install.sh          （可加 YJ_DIR=/目标目录 指定解压位置）
-# 做的事：取最新版包 → 核对大小与 SHA256 → 解压到固定目录 → 登记面板 → 拉起后台助手
+# 做的事：取最新版包 → 核对大小与 SHA256 → 解压到固定目录 → 把面板装进 Photoshop 的 Plug-ins → 拉起后台助手
 set -euo pipefail
 
 RAW="https://raw.githubusercontent.com/Panghooo/YuanoAI/main"
@@ -72,8 +72,11 @@ chmod +x "$DIR"/*.command 2>/dev/null || true
 say "已解压到 $DIR"
 
 cd "$DIR"
-"$NODE" install.mjs || die "面板登记没完成，原因见 $DIR/安装.log"
-say "面板已登记"
+if "$NODE" install.mjs; then
+  say "面板已装进 Photoshop 的 Plug-ins"
+else
+  die "面板没装进 Photoshop 的 Plug-ins，原因见 $DIR/安装.log；若提示权限不足，改用：sudo bash install.sh"
+fi
 "$NODE" mac-launch.mjs --start || die "助手没能起来，详见上面的输出"
 say "安装完成"
 say "打开 Photoshop → 插件 → 袁宇宙 AI；首次打开会自动建好工作目录（文档 / SmartEdit-Work）"
