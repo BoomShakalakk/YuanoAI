@@ -145,8 +145,10 @@
 
 Windows 和 macOS 的步骤完全一样，只是安装脚本的扩展名不同。
 
+**面板只能装进 Photoshop 的 `Plug-ins` 目录，这是唯一支持的安装方式。** 第 2 步里双击的那个安装脚本做的就是这件事；你也可以按「面板装在哪」那段的路径完全手动装。
+
 1. 从 [Releases](https://github.com/Panghooo/YuanoAI/releases/latest) 下载对应平台的包：Windows 是 `yuanyuzhou-ai-<版本>-win.zip`，macOS 是 `yuanyuzhou-ai-<版本>-mac.zip`
-2. 解压得到整个文件夹（`袁宇宙AI-Win` / `袁宇宙AI-Mac`），放在一个固定位置并保留（如「文档」），然后运行里面的安装脚本：
+2. 解压得到整个文件夹（`袁宇宙AI-Win` / `袁宇宙AI-Mac`）—— 这只是安装包本身，放哪都行（桌面、文档、D 盘），不用特意找地方长期保留，然后运行里面的安装脚本：
    - macOS：双击「一键安装.command」
    - Windows：双击「一键安装.cmd」
 3. 重启 Photoshop，在「增效工具 / 插件」里打开「袁宇宙AI」
