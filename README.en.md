@@ -145,7 +145,7 @@ The Settings page lists the two accounts separately: Dreamina as two pools ("9 t
 
 Windows and macOS follow the exact same steps; only the installer's file extension differs.
 
-1. Requires Photoshop 2025 (26.0) or newer. Fully quit Photoshop before installing — if it is still running, the installer stops at the first step and does nothing. The Windows package ships its own runtime, so **Node.js is not required**; macOS needs Node.js 22 or newer
+1. Requires Photoshop 2025 (26.0) or newer. Fully quit Photoshop before installing — if it is still running, the installer stops at the first step and does nothing. On Windows you never install Node.js yourself — if it is missing the installer downloads and sets it up (about 100 MB, 1 to 3 minutes, needs a network connection); macOS needs Node.js 22 or newer
 2. Download the package for your platform from [Releases](https://github.com/Panghooo/YuanoAI/releases/latest): `yuanyuzhou-ai-<version>-win.zip` for Windows, `yuanyuzhou-ai-<version>-mac.zip` for macOS
 3. **Unzip anywhere you like** (desktop, Downloads, drive D — all fine) and double-click the installer inside it:
    - macOS: 「一键安装.command」
@@ -183,7 +183,7 @@ macOS (Terminal):
 curl -fsSL https://raw.githubusercontent.com/Panghooo/YuanoAI/main/install.sh | bash
 ```
 
-Both default to `Documents/袁宇宙AI-Win` and `Documents/袁宇宙AI-Mac`. To change the location, add `-Dir "D:\Apps"` on Windows (`pwsh -File install.ps1 -Dir "D:\Apps"`) or use `YJ_DIR=~/Apps bash install.sh` on macOS. If `raw.githubusercontent` is unreachable the script falls back to jsDelivr by itself, and you can add a proxy if that still fails (Windows `-Proxy http://127.0.0.1:7899`). The Windows package ships its own runtime, so Node.js is not needed there; macOS needs Node.js 22 or newer.
+Both default to `Documents/袁宇宙AI-Win` and `Documents/袁宇宙AI-Mac`. To change the location, add `-Dir "D:\Apps"` on Windows (`pwsh -File install.ps1 -Dir "D:\Apps"`) or use `YJ_DIR=~/Apps bash install.sh` on macOS. If `raw.githubusercontent` is unreachable the script falls back to jsDelivr by itself, and you can add a proxy if that still fails (Windows `-Proxy http://127.0.0.1:7899`). On Windows the installer takes care of Node.js too, so nothing has to be installed in advance; macOS needs Node.js 22 or newer.
 
 ---
 
@@ -220,7 +220,7 @@ Installing and upgrading both take a single double-click on the installer; nothi
 - `启动助手.cmd` / `停止助手.cmd`: start or stop the background helper when the panel reports it is not running, or when you want it to stop; press start to bring it back
 - `一键卸载.cmd`: removes the panel from `Plug-ins` and the autostart entry, shutting the running helper down first, and keeping the edit history (asks once before doing it). Once it finishes this folder can be deleted entirely
 - `使用说明.txt`: the offline copy of these instructions
-- `runtime`: where the panel, platform modules, the bundled Node runtime (`runtime\node`, which is why Windows needs no separate Node.js install) and internal scripts actually live (including the message script `msg.ps1`); it needs no attention and should not be moved on its own
+- `runtime`: where the panel, platform modules and internal scripts actually live (including the message script `msg.ps1`); it needs no attention and should not be moved on its own. The Node.js runtime is not inside the package on Windows — the installer puts it in `%LOCALAPPDATA%\YuanoAI\node`
 
 The macOS package ships the same set as `.command` files, with the internal files at the same level.
 
