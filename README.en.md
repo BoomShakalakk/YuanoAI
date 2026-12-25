@@ -145,8 +145,10 @@ The Settings page lists the two accounts separately: Dreamina as two pools ("9 t
 
 Windows and macOS follow the exact same steps; only the installer's file extension differs.
 
+**The panel can only live in Photoshop's `Plug-ins` folder — that is the only supported way to install it.** The installer you run in step 2 does exactly that; you can also do it entirely by hand using the path under "Where the panel lives" below.
+
 1. Download the package for your platform from [Releases](https://github.com/Panghooo/YuanoAI/releases/latest): `yuanyuzhou-ai-<version>-win.zip` for Windows, `yuanyuzhou-ai-<version>-mac.zip` for macOS
-2. Unzip it to get the whole folder (`袁宇宙AI-Win` / `袁宇宙AI-Mac`), keep it in a fixed location (Documents is fine) and run the installer inside it:
+2. Unzip it to get the whole folder (`袁宇宙AI-Win` / `袁宇宙AI-Mac`) — this is only the installer package, keep it anywhere (desktop, Documents, another drive) with no fixed location to remember, then run the installer inside it:
    - macOS: double-click 「一键安装.command」
    - Windows: double-click 「一键安装.cmd」
 3. Restart Photoshop and open 「袁宇宙AI」 under Plugins
