@@ -1,27 +1,27 @@
 {
-  "version": "2.2.0",
-  "size": 3571453,
-  "sha256": "e7d08f45a9b2a02a51ce45acc6079b241f17d9ed155acaf9ba8b48f36424d650",
-  "url": "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.0-win.zip",
+  "version": "2.2.4",
+  "size": 1068317,
+  "sha256": "567df5c943ffa012d11b923943e209e525e694756455fcd2a2f229c8f935b461",
+  "url": "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.4-win.zip",
   "urls": [
-    "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.0-win.zip",
-    "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.2.0-win.zip"
+    "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.4-win.zip",
+    "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.2.4-win.zip"
   ],
-  "notes": "袁宇宙AI 2.2.0\n\n对比基线：v2.1.6 → v2.2.0\n\n【装好就不用再管 CLI 版本】\n· 插件安装或升级完成后，会自动把即梦 CLI 和 Codex CLI 对齐到这一版适配的版本（即梦 1.6.0 / Codex 0.180.0）\n· 已经是对齐版本的不重复下载；之前手动装过旧 CLI 的，这次会被自动带到适配版\n\n【关于页：引擎版本对不对，一眼看出来】\n· 两个引擎只显示版本号，后面跟一颗小黄点\n· 版本比适配版低或高 —— 黄点，悬停提示「版本不匹配」\n· 版本对、但官方又发了新版 —— 黄点，悬停提示「最新 x.y.z」\n· 一切都正常时没有黄点，鼠标移上去能看到当前版本\n\n【扩图页的主按钮也标积分了】\n· 和智能改图共用同一套模型与分辨率设置，换模型就换数字\n· 扩图固定出一张，所以只报单价、不乘张数\n· 画幅没对上、按钮变成「更改比例」时不挂数字 —— 改画布本身不扣分\n\n安装：解压到任意固定目录（「文档」、D 盘都行），双击「一键安装」，重启 Photoshop 后在「插件」里打开。已有旧版直接覆盖，设置、登录状态、改图记录都保留。",
-  "pubDate": "2026-12-24 19:20",
+  "notes": "袁宇宙AI 2.2.4\n\n对比基线：v2.2.0 → v2.2.4\n\n【装的时候不用先装 Node】\n· 第一次双击「一键安装.cmd」，它会自己把 Node 运行时下下来（约 100 MB，1–3 分钟，要联网），装在 %LOCALAPPDATA%\\YuanoAI\\node，不动系统环境\n· 下载时显示进度百分比和速度；下载失败会给出 nodejs.org 的 LTS 安装地址，装完再双击一次「一键安装.cmd」就能接着装\n· 「一键卸载」不会删这个 Node，重装时直接复用，不用再下载\n\n【安装位置统一，解压出来的文件夹装完可以删】\n· 面板只装进 Photoshop 的 Plug-ins，助手本体在「文档 \\ 袁宇宙AI-Win」\n· 不再往别处放第二份副本 —— 两份不同版本正是「提示更新了、重启还是旧界面」的常见原因\n· 装之前请先退出 Photoshop；升级失败会自动回滚，旧包也不会覆盖新版\n· 安装目录只保留五个入口（一键安装 / 启动助手 / 停止助手 / 一键卸载 / 使用说明），其余收进 runtime\n\n【AI 诊断更准】\n· 诊断里能看到 Node.js 的版本和来源（便携版 / 系统安装 / PATH），助手起不来时能直接看出是不是缺 Node\n· 修好诊断命令指向已失效目录、适配版本与日志读不到、中文路径读成乱码这几处\n\n安装：解压到任意目录，双击「一键安装.cmd」，重启 Photoshop 后在「插件」里打开。已有旧版直接覆盖，设置、登录状态、改图记录都保留。",
+  "pubDate": "2026-12-25 14:00",
   "platform": "win",
   "builds": {
     "win": {
-      "version": "2.2.0",
-      "size": 3571453,
-      "sha256": "e7d08f45a9b2a02a51ce45acc6079b241f17d9ed155acaf9ba8b48f36424d650",
-      "url": "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.0-win.zip",
+      "version": "2.2.4",
+      "size": 1068317,
+      "sha256": "567df5c943ffa012d11b923943e209e525e694756455fcd2a2f229c8f935b461",
+      "url": "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.4-win.zip",
       "urls": [
-        "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.0-win.zip",
-        "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.2.0-win.zip"
+        "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.4-win.zip",
+        "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.2.4-win.zip"
       ],
-      "notes": "袁宇宙AI 2.2.0\n\n对比基线：v2.1.6 → v2.2.0\n\n【装好就不用再管 CLI 版本】\n· 插件安装或升级完成后，会自动把即梦 CLI 和 Codex CLI 对齐到这一版适配的版本（即梦 1.6.0 / Codex 0.180.0）\n· 已经是对齐版本的不重复下载；之前手动装过旧 CLI 的，这次会被自动带到适配版\n\n【关于页：引擎版本对不对，一眼看出来】\n· 两个引擎只显示版本号，后面跟一颗小黄点\n· 版本比适配版低或高 —— 黄点，悬停提示「版本不匹配」\n· 版本对、但官方又发了新版 —— 黄点，悬停提示「最新 x.y.z」\n· 一切都正常时没有黄点，鼠标移上去能看到当前版本\n\n【扩图页的主按钮也标积分了】\n· 和智能改图共用同一套模型与分辨率设置，换模型就换数字\n· 扩图固定出一张，所以只报单价、不乘张数\n· 画幅没对上、按钮变成「更改比例」时不挂数字 —— 改画布本身不扣分\n\n安装：解压到任意固定目录（「文档」、D 盘都行），双击「一键安装」，重启 Photoshop 后在「插件」里打开。已有旧版直接覆盖，设置、登录状态、改图记录都保留。",
-      "pubDate": "2026-12-24 19:20",
+      "notes": "袁宇宙AI 2.2.4\n\n对比基线：v2.2.0 → v2.2.4\n\n【装的时候不用先装 Node】\n· 第一次双击「一键安装.cmd」，它会自己把 Node 运行时下下来（约 100 MB，1–3 分钟，要联网），装在 %LOCALAPPDATA%\\YuanoAI\\node，不动系统环境\n· 下载时显示进度百分比和速度；下载失败会给出 nodejs.org 的 LTS 安装地址，装完再双击一次「一键安装.cmd」就能接着装\n· 「一键卸载」不会删这个 Node，重装时直接复用，不用再下载\n\n【安装位置统一，解压出来的文件夹装完可以删】\n· 面板只装进 Photoshop 的 Plug-ins，助手本体在「文档 \\ 袁宇宙AI-Win」\n· 不再往别处放第二份副本 —— 两份不同版本正是「提示更新了、重启还是旧界面」的常见原因\n· 装之前请先退出 Photoshop；升级失败会自动回滚，旧包也不会覆盖新版\n· 安装目录只保留五个入口（一键安装 / 启动助手 / 停止助手 / 一键卸载 / 使用说明），其余收进 runtime\n\n【AI 诊断更准】\n· 诊断里能看到 Node.js 的版本和来源（便携版 / 系统安装 / PATH），助手起不来时能直接看出是不是缺 Node\n· 修好诊断命令指向已失效目录、适配版本与日志读不到、中文路径读成乱码这几处\n\n安装：解压到任意目录，双击「一键安装.cmd」，重启 Photoshop 后在「插件」里打开。已有旧版直接覆盖，设置、登录状态、改图记录都保留。",
+      "pubDate": "2026-12-25 14:00",
       "platform": "win"
     }
   }
