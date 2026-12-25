@@ -147,7 +147,7 @@ Windows and macOS follow the exact same steps; only the installer's file extensi
 
 **The panel can only live in Photoshop's `Plug-ins` folder — that is the only supported way to install it.**
 
-1. Requires Photoshop 2025 (26.0) or newer
+1. Requires Photoshop 2025 (26.0) or newer. Fully quit Photoshop before installing — if it is still running, the installer stops at the first step and does nothing
 2. Download the package for your platform from [Releases](https://github.com/Panghooo/YuanoAI/releases/latest): `yuanyuzhou-ai-<version>-win.zip` for Windows, `yuanyuzhou-ai-<version>-mac.zip` for macOS
 3. Unzip it to get the whole folder (`袁宇宙AI-Win` / `袁宇宙AI-Mac`), then run the installer inside it:
    - macOS: double-click 「一键安装.command」
@@ -164,6 +164,8 @@ This is the plugin location Photoshop has scanned since the CS days, so 2025 (26
 
 > If you would rather not use the script, you can do it entirely by hand: copy the `runtime\panel` folder into `<Photoshop install dir>\Plug-ins\`, rename it to `com.localstudio.smartedit`, and restart Photoshop.
 > Do not drop the whole package into `Plug-ins` — that makes Photoshop load a second copy.
+
+**Do not delete, rename or move the unzipped folder.** The panel goes into `Plug-ins`, but the helper itself stays in this folder and the running helper process holds it — you cannot delete it while that process lives, and moving it leaves the autostart entry and the updater pointing at nothing. To get rid of it for good: double-click `一键卸载.cmd` first (it removes the panel, the autostart entry and shuts the helper down), then delete the folder.
 
 ### Install from the terminal (optional)
 
@@ -189,7 +191,8 @@ Both default to `Documents/袁宇宙AI-Win` and `Documents/袁宇宙AI-Mac`. To 
 
 - **Manual swap**: unzip over the same folder (do not rename it and do not keep two copies side by side), fully quit Photoshop, then double-click `一键安装.cmd` (`一键安装.command` on macOS) — it detects the existing install and runs the upgrade path, keeping settings, sign-in state and edit history.
 - **Check online**: click the line at the bottom of the About page and it compares version numbers; a newer build downloads immediately, is verified by both size and SHA256, and is written to disk when you quit Photoshop — you never go looking for a package. If the helper is not running it will first ask you to start it. Windows and macOS each pull their own package from the manifest, so neither ever installs the other's build.
-- **If an upgrade fails**: the panel only says "update did not finish". Every upgrade leaves a plain-text `诊断-<version>-<time>.txt` in `Documents/SmartEdit-Work/诊断` (written on success too) containing the target directory, the actual state of every `Plug-ins` location, the install log and the full log of that run. Send that txt back (or `升级.log` in the same folder) and the cause can be located without the user digging through install directories.
+- **A failed upgrade rolls back automatically**: the existing panel is backed up first, and if writing the new one fails part-way the old copy is put back. The panel then only reports "update did not finish" — it never leaves a half-written panel behind.
+- **If an upgrade did fail**: every upgrade leaves a plain-text `诊断-<version>-<time>.txt` in `Documents/SmartEdit-Work/诊断` (written on success too) containing the target directory, the actual state of every `Plug-ins` location, the install log and the full log of that run; the run itself is recorded in `升级.log` in the same folder. Send those two back and the cause can be located without the user digging through install directories.
 
 ---
 
@@ -202,6 +205,7 @@ The panel does not render anything itself. The actual work is done by a local he
 - **On first open the panel creates the working folder at `Documents/SmartEdit-Work` and binds to it directly.** No picking a directory by hand and no starting anything from a separate window. The folder is created if missing, and if the helper is not up the panel starts it.
 - **The location is fixed and cannot be changed.** The button in Settings is "Open folder", which opens it straight in your file manager.
 - The folder holds each job's input images, output images, request parameters and history. Deleting the folder deletes that history (the panel creates a fresh empty one next time it opens).
+- Clearing works two ways: "keep 7 days / 30 days / never" is real automatic cleanup — the helper deletes edit records older than that every 30 minutes (finished ones only); "clear now" ignores the day count and empties everything in one go, asking once first.
 
 ### When the helper is not running
 
@@ -211,13 +215,13 @@ The status dot on the panel shows whether it is up. If it genuinely cannot start
 
 Installing and upgrading both take a single double-click on the installer; nothing else needs touching.
 
-The Windows package puts exactly five things at the top level; everything else lives inside the `runtime` folder:
+The Windows package puts exactly five files at the top level; everything else lives inside the `runtime` folder:
 
 - `一键安装.cmd` (one-click install): installs when nothing is present, upgrades when the plugin is already there, and reinstalls too. Settings, sign-in state and edit history are kept
 - `启动助手.cmd` / `停止助手.cmd`: start or stop the background helper when the panel reports it is not running, or when you want it to stop; press start to bring it back
-- `一键卸载.cmd`: removes the panel from `Plug-ins` and the autostart entry, keeping the edit history (asks once before doing it)
+- `一键卸载.cmd`: removes the panel from `Plug-ins` and the autostart entry, shutting the running helper down first, and keeping the edit history (asks once before doing it)
 - `使用说明.txt`: the offline copy of these instructions
-- `runtime`: where the panel, platform modules and internal scripts actually live; it needs no attention. Do not delete or move it on its own — overwrite the whole folder when upgrading
+- `runtime`: where the panel, platform modules and internal scripts actually live (including the message script `msg.ps1`); it needs no attention. Do not delete or move it on its own — overwrite the whole folder when upgrading
 
 The macOS package ships the same set as `.command` files, with the internal files at the same level.
 
