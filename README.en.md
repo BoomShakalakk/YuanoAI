@@ -145,27 +145,27 @@ The Settings page lists the two accounts separately: Dreamina as two pools ("9 t
 
 Windows and macOS follow the exact same steps; only the installer's file extension differs.
 
-**The panel can only live in Photoshop's `Plug-ins` folder — that is the only supported way to install it.**
-
 1. Requires Photoshop 2025 (26.0) or newer. Fully quit Photoshop before installing — if it is still running, the installer stops at the first step and does nothing
 2. Download the package for your platform from [Releases](https://github.com/Panghooo/YuanoAI/releases/latest): `yuanyuzhou-ai-<version>-win.zip` for Windows, `yuanyuzhou-ai-<version>-mac.zip` for macOS
-3. Unzip it to get the whole folder (`袁宇宙AI-Win` / `袁宇宙AI-Mac`), then run the installer inside it:
-   - macOS: double-click 「一键安装.command」
-   - Windows: double-click 「一键安装.cmd」
-4. Restart Photoshop and open 「袁宇宙AI」 under Plugins
-5. On first open the panel creates the working folder and starts the helper by itself; scan the QR code to log into Dreamina, and for the ChatGPT side make sure the Codex CLI is installed and logged in on this machine
+3. **Unzip anywhere you like** (desktop, Downloads, drive D — all fine) and double-click the installer inside it:
+   - macOS: 「一键安装.command」
+   - Windows: 「一键安装.cmd」
+4. Approve the single admin prompt (the panel is written into Program Files); once you see "installed", you are done
+5. Restart Photoshop and open 「袁宇宙AI」 under Plugins; on first open the panel creates the working folder and starts the helper by itself. Scan the QR code to log into Dreamina; for the ChatGPT side make sure the Codex CLI is installed and logged in on this machine
 
-**Where the panel lives:** Photoshop's own plugin folder —
+**Where things land — two places, the script sorts them out, you never pick a path.**
 
-- Windows: `<Photoshop install dir>\Plug-ins\com.localstudio.smartedit`
-- macOS: `/Applications/Adobe Photoshop <version>/Plug-ins/com.localstudio.smartedit`
+- **The panel** → Photoshop's own plugin folder:
+  - Windows: `<Photoshop install dir>\Plug-ins\com.localstudio.smartedit`
+  - macOS: `/Applications/Adobe Photoshop <version>/Plug-ins/com.localstudio.smartedit`
 
-This is the plugin location Photoshop has scanned since the CS days, so 2025 (26.0) and newer all pick it up, with no registry or manifest file needed. If several Photoshop versions are installed, the installer places the panel in each of them in one go. The install asks for admin once (it writes into Program Files).
+  This is the plugin location Photoshop has scanned since the CS days, so 2025 (26.0) and newer all pick it up, with no registry or manifest file needed. If several Photoshop versions are installed, the panel goes into each of them in one go.
+- **The helper** → `Documents/袁宇宙AI-Win` (`Documents/袁宇宙AI-Mac` on macOS). The helper writes logs, stores its engines and updates itself; living inside `Program Files` would leave it fighting permissions and file locks, so it does not share a home with the panel. The script creates this folder for you.
 
-> If you would rather not use the script, you can do it entirely by hand: copy the `runtime\panel` folder into `<Photoshop install dir>\Plug-ins\`, rename it to `com.localstudio.smartedit`, and restart Photoshop.
+**So the folder you unzipped can be deleted.** The installer tells you once it is done: removing that desktop/Downloads copy does not affect anything, and from then on you start the helper or uninstall from `Documents/袁宇宙AI-Win`.
+
+> If you would rather not use the script, you can place the panel by hand: copy the `runtime\panel` folder into `<Photoshop install dir>\Plug-ins\`, rename it to `com.localstudio.smartedit`, and restart Photoshop (the panel works, but the helper will not be set up — not recommended).
 > Do not drop the whole package into `Plug-ins` — that makes Photoshop load a second copy.
-
-**Do not delete, rename or move the unzipped folder.** The panel goes into `Plug-ins`, but the helper itself stays in this folder and the running helper process holds it — you cannot delete it while that process lives, and moving it leaves the autostart entry and the updater pointing at nothing. To get rid of it for good: double-click `一键卸载.cmd` first (it removes the panel, the autostart entry and shuts the helper down), then delete the folder.
 
 ### Install from the terminal (optional)
 
@@ -189,8 +189,9 @@ Both default to `Documents/袁宇宙AI-Win` and `Documents/袁宇宙AI-Mac`. To 
 
 ## Upgrade
 
-- **Manual swap**: unzip over the same folder (do not rename it and do not keep two copies side by side), fully quit Photoshop, then double-click `一键安装.cmd` (`一键安装.command` on macOS) — it detects the existing install and runs the upgrade path, keeping settings, sign-in state and edit history.
-- **Check online**: click the line at the bottom of the About page and it compares version numbers; a newer build downloads immediately, is verified by both size and SHA256, and is written to disk when you quit Photoshop — you never go looking for a package. If the helper is not running it will first ask you to start it. Windows and macOS each pull their own package from the manifest, so neither ever installs the other's build.
+- **Update from the panel (recommended)**: click the line at the bottom of the About page and it compares version numbers; a newer build downloads immediately, is verified by both size and SHA256, and is written to disk when you quit Photoshop — you never go looking for a package. If the helper is not running it will first ask you to start it. Windows and macOS each pull their own package from the manifest, so neither ever installs the other's build.
+- **Manual swap**: unzip a new package anywhere, quit Photoshop, double-click 「一键安装.cmd」 (`一键安装.command` on macOS) — it detects the existing install and writes straight back into `Documents/袁宇宙AI-Win`, keeping settings, sign-in state and edit history. The freshly unzipped copy can then be deleted.
+- **An older package will not downgrade you**: if you run the installer from a build older than the one in `Documents/袁宇宙AI-Win`, it notices the newer home and installs from there instead.
 - **A failed upgrade rolls back automatically**: the existing panel is backed up first, and if writing the new one fails part-way the old copy is put back. The panel then only reports "update did not finish" — it never leaves a half-written panel behind.
 - **If an upgrade did fail**: every upgrade leaves a plain-text `诊断-<version>-<time>.txt` in `Documents/SmartEdit-Work/诊断` (written on success too) containing the target directory, the actual state of every `Plug-ins` location, the install log and the full log of that run; the run itself is recorded in `升级.log` in the same folder. Send those two back and the cause can be located without the user digging through install directories.
 
@@ -209,23 +210,21 @@ The panel does not render anything itself. The actual work is done by a local he
 
 ### When the helper is not running
 
-The status dot on the panel shows whether it is up. If it genuinely cannot start, the main button turns into a one-click repair: click it and the helper is restarted, with its install directory opened for you (it contains `run.log`).
+The status dot on the panel shows whether it is up. If it genuinely cannot start, the main button turns into a one-click repair: click it and the helper is restarted, with its install directory opened for you (it contains `run.log`). The panel remembers where the helper lives, so nobody has to type a path.
 
-### What is inside the install folder
+### What is inside `Documents/袁宇宙AI-Win`
 
-Installing and upgrading both take a single double-click on the installer; nothing else needs touching.
-
-The Windows package puts exactly five files at the top level; everything else lives inside the `runtime` folder:
+Installing and upgrading both take a single double-click on the installer; nothing else needs touching. The top level holds exactly five files; everything else lives inside `runtime`:
 
 - `一键安装.cmd` (one-click install): installs when nothing is present, upgrades when the plugin is already there, and reinstalls too. Settings, sign-in state and edit history are kept
 - `启动助手.cmd` / `停止助手.cmd`: start or stop the background helper when the panel reports it is not running, or when you want it to stop; press start to bring it back
-- `一键卸载.cmd`: removes the panel from `Plug-ins` and the autostart entry, shutting the running helper down first, and keeping the edit history (asks once before doing it)
+- `一键卸载.cmd`: removes the panel from `Plug-ins` and the autostart entry, shutting the running helper down first, and keeping the edit history (asks once before doing it). Once it finishes this folder can be deleted entirely
 - `使用说明.txt`: the offline copy of these instructions
-- `runtime`: where the panel, platform modules and internal scripts actually live (including the message script `msg.ps1`); it needs no attention. Do not delete or move it on its own — overwrite the whole folder when upgrading
+- `runtime`: where the panel, platform modules and internal scripts actually live (including the message script `msg.ps1`); it needs no attention and should not be moved on its own
 
 The macOS package ships the same set as `.command` files, with the internal files at the same level.
 
-If the panel says the helper is not running, use the repair button inside the panel first; if that fails, double-click the start-helper script. Running the installer twice only overwrites the same panel, it will not install a second copy.
+If the panel says the helper is not running, use the repair button inside the panel first; if that fails, double-click the start-helper script. Running the installer twice only overwrites the same install, it will not create a second one.
 
 ---
 
