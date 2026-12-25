@@ -27,7 +27,7 @@ Generate, outpaint, cut out, slice, find icons and slim files with Dreamina (See
 
 | Feature | What it does |
 |---|---|
-| [AI Edit](#ai-edit) | Select a region to change only that region, or change the whole image; up to 5 reference images |
+| [AI Edit](#ai-edit) | Select a region to change only that region, or change the whole image; reference images (5–9 depending on model) |
 | [HD Restore](#hd-restore) | Free HD at roughly 2x, HD+ up to 2K / 4K / 8K, five detail-strength levels |
 | [AI Outpaint](#ai-outpaint) | Extend one selected block, or fill all four edges at once across 6 aspect ratios |
 | [AI Cutout](#ai-cutout) | One-click cutout on the current layer or selection, filled back automatically |
@@ -48,9 +48,9 @@ Generate, outpaint, cut out, slice, find icons and slim files with Dreamina (See
 
 There is no mode switch to flip — having a selection or not is the only difference. The line above the button shows, live, whether this run is a local selection or the whole canvas, together with the canvas size, so you know exactly how much is about to change before you click.
 
-- Four Dreamina models: 4.7 / 5.0 Lite / 5.0 Pro / 5.5, working on either a selection or the full image
+- Five Dreamina models: 4.7 / 5.0 Lite / 5.0 Flash / 5.0 Pro / 5.5, working on either a selection or the full image
 - 5.5 offers three background modes: auto / keep background / transparent. Transparent output is a bare asset placed at the centre of the canvas — drag it wherever you need it
-- The reference area accepts a canvas selection, a local file or an image from the clipboard (up to 5), and you can reference any of them with @ in the prompt
+- The reference area accepts a canvas selection, a local file or an image from the clipboard (5 with 4.7 and 5.0 Lite, 9 with 5.0 Flash / 5.0 Pro / 5.5), and you can reference any of them with @ in the prompt
 - Feathering and a count of 1 to 4 images are supported
 - You can also switch to ChatGPT, which uses your subscription quota
 
@@ -92,7 +92,7 @@ There is no mode switch to flip — having a selection or not is the only differ
 
 <img src="docs/panel-icons.png" width="420" alt="Icon Library: Haier official, Iconify and iconfont as three sources">
 
-- Three switchable sources: Haier official (1,118 icons), Iconify (200,000+) and iconfont (paste an SVG)
+- Three switchable sources: Haier official (1,120 icons), Iconify (200,000+) and iconfont (paste an SVG)
 - Place any result straight onto the canvas, with size and colour following your current settings
 - Favourite icons you use often and reuse them
 
@@ -129,7 +129,7 @@ There is no mode switch to flip — having a selection or not is the only differ
 
 ### How much this run costs
 
-Each model tier shows directly how many credits the run will cost (unit price × image count). On submit the figure is checked against the server-side quote, and if the quote is higher it stops before spending anything rather than charging first and explaining later.
+On the AI Edit page each model tier shows directly how many credits the run will cost (unit price × image count); HD Restore and AI Cutout print their cost on the respective cards and main button. On submit the figure is checked against the server-side quote, and if the quote is higher it stops before spending anything rather than charging first and explaining later.
 
 Those unit prices are obtained by asking Dreamina for a quote: the plugin creates a scratch canvas named 「袁宇宙AI 报价缓存」 in your Dreamina account, submits a quote request for each tier (without running anything, spending credits or producing an image) and uses the replies only to fill in the ✦ number on the button. You can delete that canvas in Dreamina whenever you like; it is recreated the next time a price is missing.
 
@@ -145,24 +145,25 @@ The Settings page lists the two accounts separately: Dreamina as two pools ("9 t
 
 Windows and macOS follow the exact same steps; only the installer's file extension differs.
 
-**The panel can only live in Photoshop's `Plug-ins` folder — that is the only supported way to install it.** The installer you run in step 2 does exactly that; you can also do it entirely by hand using the path under "Where the panel lives" below.
+**The panel can only live in Photoshop's `Plug-ins` folder — that is the only supported way to install it.**
 
-1. Download the package for your platform from [Releases](https://github.com/Panghooo/YuanoAI/releases/latest): `yuanyuzhou-ai-<version>-win.zip` for Windows, `yuanyuzhou-ai-<version>-mac.zip` for macOS
-2. Unzip it to get the whole folder (`袁宇宙AI-Win` / `袁宇宙AI-Mac`) — this is only the installer package, unzip it anywhere (desktop, Documents, another drive), but do not delete or move it after installing (the autostart entry and future upgrades point at this location), then run the installer inside it:
+1. Requires Photoshop 2025 (26.0) or newer
+2. Download the package for your platform from [Releases](https://github.com/Panghooo/YuanoAI/releases/latest): `yuanyuzhou-ai-<version>-win.zip` for Windows, `yuanyuzhou-ai-<version>-mac.zip` for macOS
+3. Unzip it to get the whole folder (`袁宇宙AI-Win` / `袁宇宙AI-Mac`), then run the installer inside it:
    - macOS: double-click 「一键安装.command」
    - Windows: double-click 「一键安装.cmd」
-3. Restart Photoshop and open 「袁宇宙AI」 under Plugins
-4. On first open the panel creates the working folder and starts the helper by itself; scan the QR code to log into Dreamina, and for the ChatGPT side make sure the Codex CLI is installed and logged in on this machine
+4. Restart Photoshop and open 「袁宇宙AI」 under Plugins
+5. On first open the panel creates the working folder and starts the helper by itself; scan the QR code to log into Dreamina, and for the ChatGPT side make sure the Codex CLI is installed and logged in on this machine
 
 **Where the panel lives:** Photoshop's own plugin folder —
 
 - Windows: `<Photoshop install dir>\Plug-ins\com.localstudio.smartedit`
 - macOS: `/Applications/Adobe Photoshop <version>/Plug-ins/com.localstudio.smartedit`
 
-This is the plugin location Photoshop has scanned since the CS days, so 2024 / 2025 / 2026 all pick it up, with no registry or manifest file needed. If several Photoshop versions are installed, the installer places the panel in each of them in one go. The install asks for admin once (it writes into Program Files).
+This is the plugin location Photoshop has scanned since the CS days, so 2025 (26.0) and newer all pick it up, with no registry or manifest file needed. If several Photoshop versions are installed, the installer places the panel in each of them in one go. The install asks for admin once (it writes into Program Files).
 
-> The package folder itself can live anywhere — Documents, another drive, the desktop. What goes into `Plug-ins` is the **panel**, not the whole package (dropping the whole package there makes Photoshop load a second copy).
-> If automatic install ever fails you can do it entirely by hand: copy the `runtime\panel` folder into `<Photoshop install dir>\Plug-ins\`, rename it to `com.localstudio.smartedit`, and restart Photoshop.
+> If you would rather not use the script, you can do it entirely by hand: copy the `runtime\panel` folder into `<Photoshop install dir>\Plug-ins\`, rename it to `com.localstudio.smartedit`, and restart Photoshop.
+> Do not drop the whole package into `Plug-ins` — that makes Photoshop load a second copy.
 
 ### Install from the terminal (optional)
 
@@ -199,8 +200,8 @@ The panel does not render anything itself. The actual work is done by a local he
 ### Working folder
 
 - **On first open the panel creates the working folder at `Documents/SmartEdit-Work` and binds to it directly.** No picking a directory by hand and no starting anything from a separate window. The folder is created if missing, and if the helper is not up the panel starts it.
-- To move it: Settings → Working folder → Choose folder. Pick once and it is remembered; the auto-created one will not take over again.
-- The folder holds each job's input images, output images, request parameters and history. Changing folders does not migrate old history, and deleting the folder deletes that history.
+- **The location is fixed and cannot be changed.** The button in Settings is "Open folder", which opens it straight in your file manager.
+- The folder holds each job's input images, output images, request parameters and history. Deleting the folder deletes that history (the panel creates a fresh empty one next time it opens).
 
 ### When the helper is not running
 
