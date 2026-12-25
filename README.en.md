@@ -73,7 +73,7 @@ There is no mode switch to flip — having a selection or not is the only differ
 
 - Select a block on the canvas to extend only that block, or leave nothing selected and all four edges get filled
 - One-click canvas ratios: original / 1:1 / 3:4 / 9:16 / 4:3 / 16:9
-- Two-step flow: when the canvas does not match the target ratio, the canvas first asks you to change the ratio, and only the next click starts the outpaint; if the result comes back smaller than the canvas, you are told the scale factor
+- Two-step flow: when the canvas does not match the target ratio, the button first asks you to change the ratio, and only the next click starts the outpaint; if the result comes back smaller than the canvas, you are told the scale factor
 - Progress is shown stage by stage (queued / generating / downloading / placing) and can be cancelled at any point
 
 ---
@@ -159,7 +159,7 @@ Windows and macOS follow the exact same steps; only the installer's file extensi
 - Windows: `<Photoshop install dir>\Plug-ins\com.localstudio.smartedit`
 - macOS: `/Applications/Adobe Photoshop <version>/Plug-ins/com.localstudio.smartedit`
 
-This is the plugin location Photoshop has scanned since the CS days, so 2024 / 2025 / 2026 all pick it up, with no registration file of any kind. If several Photoshop versions are installed, the installer places the panel in each of them in one go. The install asks for admin once (it writes into Program Files).
+This is the plugin location Photoshop has scanned since the CS days, so 2024 / 2025 / 2026 all pick it up, with no registry or manifest file needed. If several Photoshop versions are installed, the installer places the panel in each of them in one go. The install asks for admin once (it writes into Program Files).
 
 > The package folder itself can live anywhere — Documents, another drive, the desktop. What goes into `Plug-ins` is the **panel**, not the whole package (dropping the whole package there makes Photoshop load a second copy).
 > If automatic install ever fails you can do it entirely by hand: copy the `runtime\panel` folder into `<Photoshop install dir>\Plug-ins\`, rename it to `com.localstudio.smartedit`, and restart Photoshop.
