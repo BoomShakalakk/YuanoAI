@@ -145,13 +145,13 @@
 
 Windows 和 macOS 的步骤完全一样，只是安装脚本的扩展名不同。
 
-1. 需要 Photoshop 2025（26.0）及以上；安装时先把 Photoshop 完全关掉，它开着安装脚本会直接停下
+1. 需要 Photoshop 2025（26.0）及以上；安装时先把 Photoshop 完全关掉，它开着安装脚本会直接停下。Windows 的包自带运行时，**不用装 Node.js**；macOS 需要 Node.js 22 或更新版本
 2. 从 [Releases](https://github.com/Panghooo/YuanoAI/releases/latest) 下载对应平台的包：Windows 是 `yuanyuzhou-ai-<版本>-win.zip`，macOS 是 `yuanyuzhou-ai-<版本>-mac.zip`
 3. **解压到哪儿都行**（桌面、下载、D 盘都行），双击里面的安装脚本：
    - macOS：「一键安装.command」
    - Windows：「一键安装.cmd」
 4. 弹一次管理员确认（要往 Program Files 里写面板），点是；看到「安装完成」就完成
-5. 重启 Photoshop，在「增效工具 / 插件」里打开「袁宇宙AI」；首次打开面板会自动建好工作目录并拉起助手，扫码登录即梦，ChatGPT 那条线需要本机装好并登录 Codex CLI
+5. 重启 Photoshop，在「增效工具 / 插件」里打开「袁宇宙AI」；首次打开面板会自动建好工作目录并拉起助手，扫码登录即梦；ChatGPT 那条线在面板里登录就行，Codex CLI 由助手自己装好
 
 **装完去哪了：两个位置，脚本自己分好，你不用选。**
 
@@ -183,7 +183,7 @@ macOS（终端）：
 curl -fsSL https://raw.githubusercontent.com/Panghooo/YuanoAI/main/install.sh | bash
 ```
 
-默认装到「文档 / 袁宇宙AI-Win」「文档 / 袁宇宙AI-Mac」。换位置：Windows 加 `-Dir "D:\Apps"`（`pwsh -File install.ps1 -Dir "D:\Apps"`），macOS 用 `YJ_DIR=~/Apps bash install.sh`。取 `raw.githubusercontent` 失败时脚本会自己换 jsDelivr，还不行就加代理（Windows `-Proxy http://127.0.0.1:7899`）。前提一样：Node.js 22 或更新版本已装好。
+默认装到「文档 / 袁宇宙AI-Win」「文档 / 袁宇宙AI-Mac」。换位置：Windows 加 `-Dir "D:\Apps"`（`pwsh -File install.ps1 -Dir "D:\Apps"`），macOS 用 `YJ_DIR=~/Apps bash install.sh`。取 `raw.githubusercontent` 失败时脚本会自己换 jsDelivr，还不行就加代理（Windows `-Proxy http://127.0.0.1:7899`）。Windows 的包同样自带运行时，不用先装 Node.js；macOS 需要 Node.js 22 或更新版本。
 
 ---
 
@@ -220,7 +220,7 @@ curl -fsSL https://raw.githubusercontent.com/Panghooo/YuanoAI/main/install.sh | 
 - `启动助手.cmd` / `停止助手.cmd`：面板说助手没在跑、或想让助手停一下时用；停了之后再点启动就能恢复
 - `一键卸载.cmd`：移除 Plug-ins 里的面板与自启项，先把还在跑的助手停掉，改图记录保留（会先让你确认一次）；卸完这个文件夹就能整个删
 - `使用说明.txt`：同一份说明的离线版
-- `runtime`：面板、平台模块和内部脚本的实际位置（包括提示语脚本 `msg.ps1`），平时不用打开，也别单独移动
+- `runtime`：面板、平台模块、自带的 Node 运行时（`runtime\node`，所以 Windows 侧不用另装 Node.js）和内部脚本的实际位置（包括提示语脚本 `msg.ps1`），平时不用打开，也别单独移动
 
 macOS 包对应的是同名的 `.command` 文件，内部文件也在同一层。
 
