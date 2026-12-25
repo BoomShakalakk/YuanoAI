@@ -200,13 +200,13 @@ The status dot on the panel shows whether it is up. If it genuinely cannot start
 
 Installing and upgrading both take a single double-click on the installer; nothing else needs touching.
 
-The Windows package puts exactly five things at the top level; everything else lives inside the `程序` folder:
+The Windows package puts exactly five things at the top level; everything else lives inside the `runtime` folder:
 
 - `一键安装.cmd` (one-click install): installs when nothing is present, upgrades when the plugin is already there, and reinstalls too. Settings, sign-in state and edit history are kept
 - `启动助手.cmd` / `停止助手.cmd`: start or stop the background helper when the panel reports it is not running, or when you want it to stop; press start to bring it back
 - `一键卸载.cmd`: removes the plugin, its registration and the autostart entry, keeping the edit history (asks once before doing it)
 - `使用说明.txt`: the offline copy of these instructions
-- `程序`: where the panel, platform modules and internal scripts actually live; it needs no attention. Do not delete or move it on its own — overwrite the whole folder when upgrading
+- `runtime`: where the panel, platform modules and internal scripts actually live; it needs no attention. Do not delete or move it on its own — overwrite the whole folder when upgrading
 
 The macOS package ships the same set as `.command` files, with the internal files at the same level.
 
