@@ -73,7 +73,7 @@ There is no mode switch to flip — having a selection or not is the only differ
 
 - Select a block on the canvas to extend only that block, or leave nothing selected and all four edges get filled
 - One-click canvas ratios: original / 1:1 / 3:4 / 9:16 / 4:3 / 16:9
-- Two-step flow: when the canvas does not match the target ratio, the button first asks you to change the ratio, and only the next click starts the outpaint; if the result comes back smaller than the canvas, you are told the scale factor
+- Two-step flow: when the canvas does not match the target ratio, the canvas first asks you to change the ratio, and only the next click starts the outpaint; if the result comes back smaller than the canvas, you are told the scale factor
 - Progress is shown stage by stage (queued / generating / downloading / placing) and can be cancelled at any point
 
 ---
@@ -148,7 +148,7 @@ Windows and macOS follow the exact same steps; only the installer's file extensi
 **The panel can only live in Photoshop's `Plug-ins` folder — that is the only supported way to install it.** The installer you run in step 2 does exactly that; you can also do it entirely by hand using the path under "Where the panel lives" below.
 
 1. Download the package for your platform from [Releases](https://github.com/Panghooo/YuanoAI/releases/latest): `yuanyuzhou-ai-<version>-win.zip` for Windows, `yuanyuzhou-ai-<version>-mac.zip` for macOS
-2. Unzip it to get the whole folder (`袁宇宙AI-Win` / `袁宇宙AI-Mac`) — this is only the installer package, keep it anywhere (desktop, Documents, another drive) with no fixed location to remember, then run the installer inside it:
+2. Unzip it to get the whole folder (`袁宇宙AI-Win` / `袁宇宙AI-Mac`) — this is only the installer package, unzip it anywhere (desktop, Documents, another drive), but do not delete or move it after installing (the autostart entry and future upgrades point at this location), then run the installer inside it:
    - macOS: double-click 「一键安装.command」
    - Windows: double-click 「一键安装.cmd」
 3. Restart Photoshop and open 「袁宇宙AI」 under Plugins
