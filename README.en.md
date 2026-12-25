@@ -176,7 +176,7 @@ Both default to `Documents/袁宇宙AI-Win` and `Documents/袁宇宙AI-Mac`. To 
 
 ## Upgrade
 
-- **Manual swap**: unzip over the same folder (do not rename it and do not keep two copies side by side), then fully quit and reopen Photoshop.
+- **Manual swap**: unzip over the same folder (do not rename it and do not keep two copies side by side), fully quit Photoshop, then double-click `一键安装.cmd` (`一键安装.command` on macOS) — it detects the existing install and runs the upgrade path, keeping settings, sign-in state and edit history.
 - **Check online**: click the line at the bottom of the About page and it compares version numbers; a newer build downloads immediately, is verified by both size and SHA256, and is written to disk when you quit Photoshop — you never go looking for a package. If the helper is not running it will first ask you to start it. Windows and macOS each pull their own package from the manifest, so neither ever installs the other's build.
 - **If an upgrade fails**: the panel only says "update did not finish". Every upgrade leaves a plain-text `诊断-<version>-<time>.txt` in `Documents/SmartEdit-Work/诊断` (written on success too) containing the target directory, the actual state of External and PS.json, the install log and the full log of that run. Send that txt back (or `升级.log` in the same folder) and the cause can be located without the user digging through install directories.
 
@@ -196,14 +196,20 @@ The panel does not render anything itself. The actual work is done by a local he
 
 The status dot on the panel shows whether it is up. If it genuinely cannot start, the main button turns into a one-click repair: click it and the helper is restarted, with its install directory opened for you (it contains `run.log`).
 
-### Maintenance scripts (optional)
+### What is inside the install folder
 
-None of the four install steps require touching a script. The package also ships a few double-click entry points that only matter when something goes wrong:
+Installing and upgrading both take a single double-click on the installer; nothing else needs touching.
 
-- Windows: `一键安装.cmd` (registers the panel, starts the helper, sets autostart), `启动助手.cmd`, `停止助手.cmd`, `升级.cmd` (run once after a manual swap), `面板修复.wsf`, `卸载.cmd`
-- macOS: the matching `.command` versions (`一键安装.command` / `启动助手.command` / `升级.command` / `面板修复.command` / `卸载.command`, and so on)
+The Windows package exposes exactly five clickable items. Every internal script is marked hidden, so the folder stays clean:
 
-If the panel says the helper is not running, first use the repair button inside the panel; if that fails, double-click the start-helper script. To remove the plugin and its autostart entry entirely, double-click the uninstall script. Running the installer twice only re-registers, it will not install a second copy.
+- `一键安装.cmd` (one-click install): installs when nothing is present, upgrades when the plugin is already there, and reinstalls too. Settings, sign-in state and edit history are kept
+- `启动助手.cmd` / `停止助手.cmd`: start or stop the background helper when the panel reports it is not running, or when you want it to stop; press start to bring it back
+- `一键卸载.cmd`: removes the plugin, its registration and the autostart entry, keeping the edit history (asks once before doing it)
+- `使用说明.txt`: the offline copy of these instructions
+
+The macOS package ships the same set as `.command` files. To reach the internal scripts on either platform, turn on "show hidden items" in Explorer, or press Cmd+Shift+. in Finder.
+
+If the panel says the helper is not running, use the repair button inside the panel first; if that fails, double-click the start-helper script. Running the installer twice only re-registers, it will not install a second copy.
 
 ---
 
