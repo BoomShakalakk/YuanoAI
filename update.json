@@ -1,27 +1,27 @@
 {
-  "version": "2.2.5",
-  "size": 1072494,
-  "sha256": "96476cb1ae57971b7d9393ce2e0211d557b4bb490f1b51d0f42903781bb96eda",
-  "url": "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.5-win.zip",
+  "version": "2.2.6",
+  "size": 1072618,
+  "sha256": "ed26ce4ceae33c35daf8fde0fa89810534895c7a5bb7290198066064f751bdef",
+  "url": "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.6-win.zip",
   "urls": [
-    "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.5-win.zip",
-    "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.2.5-win.zip"
+    "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.6-win.zip",
+    "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.2.6-win.zip"
   ],
-  "notes": "袁宇宙AI 2.2.5\n\n对比基线：v2.2.4 → v2.2.5\n\n【在线升级不用再干等 Photoshop】\n· 点「立即更新」时就把管理员授权要下来 —— 这一步 Photoshop 还开着，点掉就行\n· 然后保存文档、退出 Photoshop：退出后一两秒面板就装好，以前要干等半分钟\n· 手快、又打开了一次 Photoshop 也不会失败：这次先不装，等你下次退出时自动补上，不用重来\n· 装完面板立刻算完成（显示已更新到 2.2.5），助手在后台自己起来，不占你的等待\n\n安装：解压到任意目录，双击「一键安装.cmd」，重启 Photoshop 后在「插件」里打开。已有旧版直接覆盖，设置、登录状态、改图记录都保留。",
-  "pubDate": "2026-12-25 14:26",
+  "notes": "袁宇宙AI 2.2.6\n\n对比基线：v2.2.5 → v2.2.6\n\n【升级后助手立刻回来】\n· 升级写完文件的一两秒内助手就重新上线，不用等 Photoshop 退出\n· 2.2.5 里助手要等整个升级走完才起，你要是关掉 PS 又马上打开看，面板会一直停在「正在启动助手」——\n  这次修好了：面板在整个升级过程中都能用\n\n安装：解压到任意目录，双击「一键安装.cmd」，重启 Photoshop 后在「插件」里打开。已有旧版直接覆盖，设置、登录状态、改图记录都保留。",
+  "pubDate": "2026-12-25 14:32",
   "platform": "win",
   "builds": {
     "win": {
-      "version": "2.2.5",
-      "size": 1072494,
-      "sha256": "96476cb1ae57971b7d9393ce2e0211d557b4bb490f1b51d0f42903781bb96eda",
-      "url": "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.5-win.zip",
+      "version": "2.2.6",
+      "size": 1072618,
+      "sha256": "ed26ce4ceae33c35daf8fde0fa89810534895c7a5bb7290198066064f751bdef",
+      "url": "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.6-win.zip",
       "urls": [
-        "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.5-win.zip",
-        "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.2.5-win.zip"
+        "https://raw.githubusercontent.com/Panghooo/YuanoAI/main/dist/yuanyuzhou-ai-2.2.6-win.zip",
+        "https://cdn.jsdelivr.net/gh/Panghooo/YuanoAI@main/dist/yuanyuzhou-ai-2.2.6-win.zip"
       ],
-      "notes": "袁宇宙AI 2.2.5\n\n对比基线：v2.2.4 → v2.2.5\n\n【在线升级不用再干等 Photoshop】\n· 点「立即更新」时就把管理员授权要下来 —— 这一步 Photoshop 还开着，点掉就行\n· 然后保存文档、退出 Photoshop：退出后一两秒面板就装好，以前要干等半分钟\n· 手快、又打开了一次 Photoshop 也不会失败：这次先不装，等你下次退出时自动补上，不用重来\n· 装完面板立刻算完成（显示已更新到 2.2.5），助手在后台自己起来，不占你的等待\n\n安装：解压到任意目录，双击「一键安装.cmd」，重启 Photoshop 后在「插件」里打开。已有旧版直接覆盖，设置、登录状态、改图记录都保留。",
-      "pubDate": "2026-12-25 14:26",
+      "notes": "袁宇宙AI 2.2.6\n\n对比基线：v2.2.5 → v2.2.6\n\n【升级后助手立刻回来】\n· 升级写完文件的一两秒内助手就重新上线，不用等 Photoshop 退出\n· 2.2.5 里助手要等整个升级走完才起，你要是关掉 PS 又马上打开看，面板会一直停在「正在启动助手」——\n  这次修好了：面板在整个升级过程中都能用\n\n安装：解压到任意目录，双击「一键安装.cmd」，重启 Photoshop 后在「插件」里打开。已有旧版直接覆盖，设置、登录状态、改图记录都保留。",
+      "pubDate": "2026-12-25 14:32",
       "platform": "win"
     }
   }
